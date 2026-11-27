@@ -2,10 +2,6 @@
 {
     partial class Form1
     {
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-            button1_Click(sender, e);
-        }
         /// <summary>
         ///  Required designer variable.
         /// </summary>
@@ -32,200 +28,216 @@
         /// </summary>
         private void InitializeComponent()
         {
-            groupBox1 = new GroupBox();
-            button1 = new Button();
-            listBox1 = new ListBox();
-            label1 = new Label();
-            textBox1 = new TextBox();
-            button2 = new Button();
-            comboBox1 = new ComboBox();
-            label2 = new Label();
-            label3 = new Label();
-            label4 = new Label();
-            groupBox2 = new GroupBox();
-            comboBox3 = new ComboBox();
-            groupBox3 = new GroupBox();
-            listView1 = new ListView();
+            tabcontrol = new TabControl();
+            tabPage3 = new TabPage();
+            loginbtn = new Button();
+            passbox = new TextBox();
+            Password = new Label();
+            userbox = new TextBox();
+            Username = new Label();
+            tabPage1 = new TabPage();
+            menu_groupbx = new GroupBox();
+            lblMenu = new Label();
+            createorder_gbox = new GroupBox();
+            crte_order_listView = new ListView();
             columnHeader1 = new ColumnHeader();
             columnHeader2 = new ColumnHeader();
             columnHeader3 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
             columnHeader5 = new ColumnHeader();
             columnHeader6 = new ColumnHeader();
-            Filter = new Label();
-            textBox2 = new TextBox();
-            numericUpDown1 = new NumericUpDown();
-            groupBox1.SuspendLayout();
-            groupBox2.SuspendLayout();
-            groupBox3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            numericUpDown_copies = new NumericUpDown();
+            Find_Orderid_lbl_crteoder_grpbox = new Label();
+            drplist_cstmrbox = new ComboBox();
+            order_id_txtbx1 = new TextBox();
+            createorder_btn = new Button();
+            copieslbl = new Label();
+            cstmr_lbl_crt_order = new Label();
+            papersize_lbl = new Label();
+            drplist_papersizebox = new ComboBox();
+            ctmrgroupbx = new GroupBox();
+            addbtn = new Button();
+            listBox3 = new ListBox();
+            ctmr_namelbl = new Label();
+            cstmr_txtbx = new TextBox();
+            tabPage2 = new TabPage();
+            Orders_grpbx = new GroupBox();
+            Find_Orderid_lbl_Orders_grpbox = new Label();
+            order_id_txtbx2 = new TextBox();
+            filter_name = new Label();
+            filter_name_txtbx = new TextBox();
+            label11 = new Label();
+            comboBox2 = new ComboBox();
+            button6 = new Button();
+            listView2 = new ListView();
+            columnHeader7 = new ColumnHeader();
+            columnHeader8 = new ColumnHeader();
+            columnHeader9 = new ColumnHeader();
+            columnHeader10 = new ColumnHeader();
+            columnHeader11 = new ColumnHeader();
+            columnHeader12 = new ColumnHeader();
+            tabcontrol.SuspendLayout();
+            tabPage3.SuspendLayout();
+            tabPage1.SuspendLayout();
+            menu_groupbx.SuspendLayout();
+            createorder_gbox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown_copies).BeginInit();
+            ctmrgroupbx.SuspendLayout();
+            tabPage2.SuspendLayout();
+            Orders_grpbx.SuspendLayout();
             SuspendLayout();
             // 
-            // groupBox1
+            // tabcontrol
             // 
-            groupBox1.Controls.Add(button1);
-            groupBox1.Controls.Add(listBox1);
-            groupBox1.Controls.Add(label1);
-            groupBox1.Controls.Add(textBox1);
-            groupBox1.Location = new Point(12, 28);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(300, 474);
-            groupBox1.TabIndex = 11;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Customer";
-            groupBox1.Enter += groupBox1_Enter;
+            tabcontrol.Controls.Add(tabPage3);
+            tabcontrol.Controls.Add(tabPage1);
+            tabcontrol.Controls.Add(tabPage2);
+            tabcontrol.Dock = DockStyle.Fill;
+            tabcontrol.Location = new Point(0, 0);
+            tabcontrol.Name = "tabcontrol";
+            tabcontrol.SelectedIndex = 0;
+            tabcontrol.Size = new Size(1255, 589);
+            tabcontrol.TabIndex = 19;
             // 
-            // button1
+            // tabPage3
             // 
-            button1.BackColor = Color.Gray;
-            button1.Location = new Point(15, 115);
-            button1.Name = "button1";
-            button1.Size = new Size(112, 34);
-            button1.TabIndex = 13;
-            button1.Text = "Add";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click_1;
+            tabPage3.BackColor = Color.RosyBrown;
+            tabPage3.Controls.Add(loginbtn);
+            tabPage3.Controls.Add(passbox);
+            tabPage3.Controls.Add(Password);
+            tabPage3.Controls.Add(userbox);
+            tabPage3.Controls.Add(Username);
+            tabPage3.Location = new Point(4, 34);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Size = new Size(1247, 551);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Login";
             // 
-            // listBox1
+            // loginbtn
             // 
-            listBox1.BorderStyle = BorderStyle.FixedSingle;
-            listBox1.Font = new Font("Microsoft Sans Serif", 8.25F);
-            listBox1.ForeColor = Color.Black;
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(15, 187);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(266, 262);
-            listBox1.TabIndex = 14;
-            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
+            loginbtn.BackColor = Color.FromArgb(255, 128, 128);
+            loginbtn.Location = new Point(391, 310);
+            loginbtn.Name = "loginbtn";
+            loginbtn.Size = new Size(488, 57);
+            loginbtn.TabIndex = 4;
+            loginbtn.Text = "Login";
+            loginbtn.UseVisualStyleBackColor = false;
+            loginbtn.Click += button1_Click;
             // 
-            // label1
+            // passbox
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(15, 39);
-            label1.Name = "label1";
-            label1.Size = new Size(141, 25);
-            label1.TabIndex = 12;
-            label1.Text = "Customer Name";
+            passbox.BackColor = Color.MistyRose;
+            passbox.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            passbox.Location = new Point(402, 233);
+            passbox.Name = "passbox";
+            passbox.Size = new Size(477, 45);
+            passbox.TabIndex = 3;
+            passbox.TextChanged += textBox2_TextChanged_1;
             // 
-            // textBox1
+            // Password
             // 
-            textBox1.Location = new Point(15, 78);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(214, 31);
-            textBox1.TabIndex = 15;
+            Password.AutoSize = true;
+            Password.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            Password.Location = new Point(402, 202);
+            Password.Name = "Password";
+            Password.Size = new Size(93, 28);
+            Password.TabIndex = 2;
+            Password.Text = "Password";
+            Password.Click += Password_Click;
             // 
-            // button2
+            // userbox
             // 
-            button2.AccessibleRole = AccessibleRole.WhiteSpace;
-            button2.BackColor = Color.Gray;
-            button2.ForeColor = Color.Black;
-            button2.Location = new Point(541, 75);
-            button2.Name = "button2";
-            button2.Size = new Size(124, 34);
-            button2.TabIndex = 15;
-            button2.Text = "Create Order";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
+            userbox.BackColor = Color.MistyRose;
+            userbox.Font = new Font("Segoe UI", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            userbox.Location = new Point(402, 123);
+            userbox.Name = "userbox";
+            userbox.Size = new Size(477, 45);
+            userbox.TabIndex = 1;
+            userbox.TextChanged += textBox1_TextChanged_1;
             // 
-            // comboBox1
+            // Username
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Short", "Long/legal", "A4" });
-            comboBox1.Location = new Point(238, 76);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(132, 33);
-            comboBox1.TabIndex = 12;
-            comboBox1.Text = "A4";
+            Username.AutoSize = true;
+            Username.Font = new Font("Segoe UI", 10F);
+            Username.Location = new Point(402, 92);
+            Username.Name = "Username";
+            Username.Size = new Size(99, 28);
+            Username.TabIndex = 0;
+            Username.Text = "Username";
+            Username.Click += label1_Click;
             // 
-            // label2
+            // tabPage1
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(238, 39);
-            label2.Name = "label2";
-            label2.RightToLeft = RightToLeft.Yes;
-            label2.Size = new Size(92, 25);
-            label2.TabIndex = 15;
-            label2.Text = "Paper Size";
-            label2.Click += label2_Click;
+            tabPage1.BackColor = Color.FromArgb(255, 192, 192);
+            tabPage1.Controls.Add(menu_groupbx);
+            tabPage1.Controls.Add(createorder_gbox);
+            tabPage1.Controls.Add(ctmrgroupbx);
+            tabPage1.Location = new Point(4, 34);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Padding = new Padding(3);
+            tabPage1.Size = new Size(1247, 551);
+            tabPage1.TabIndex = 0;
+            tabPage1.Text = "Customer";
             // 
-            // label3
+            // menu_groupbx
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(387, 39);
-            label3.Name = "label3";
-            label3.RightToLeft = RightToLeft.Yes;
-            label3.Size = new Size(66, 25);
-            label3.TabIndex = 16;
-            label3.Text = "Copies";
-            label3.Click += label3_Click;
+            menu_groupbx.Controls.Add(lblMenu);
+            menu_groupbx.Location = new Point(320, 48);
+            menu_groupbx.Name = "menu_groupbx";
+            menu_groupbx.Size = new Size(260, 462);
+            menu_groupbx.TabIndex = 23;
+            menu_groupbx.TabStop = false;
+            menu_groupbx.Text = "Menu";
             // 
-            // label4
+            // lblMenu
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(22, 39);
-            label4.Name = "label4";
-            label4.Size = new Size(89, 25);
-            label4.TabIndex = 15;
-            label4.Text = "Customer";
+            lblMenu.AutoSize = true;
+            lblMenu.BackColor = Color.White;
+            lblMenu.Font = new Font("Bookman Old Style", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMenu.Location = new Point(36, 40);
+            lblMenu.Name = "lblMenu";
+            lblMenu.Size = new Size(173, 168);
+            lblMenu.TabIndex = 0;
+            lblMenu.Text = "Price per copy:\r\n\r\nShort:  ₱2\r\n\r\nLong/Legal:  ₱3\r\n\r\nA4:  ₱4";
+            lblMenu.Click += lblMenu_Click;
             // 
-            // groupBox2
+            // createorder_gbox
             // 
-            groupBox2.Controls.Add(numericUpDown1);
-            groupBox2.Controls.Add(comboBox3);
-            groupBox2.Controls.Add(button2);
-            groupBox2.Controls.Add(label3);
-            groupBox2.Controls.Add(label4);
-            groupBox2.Controls.Add(label2);
-            groupBox2.Controls.Add(comboBox1);
-            groupBox2.Location = new Point(340, 28);
-            groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(671, 122);
-            groupBox2.TabIndex = 18;
-            groupBox2.TabStop = false;
-            groupBox2.Text = "Create Order";
-            groupBox2.Enter += groupBox2_Enter;
+            createorder_gbox.Controls.Add(crte_order_listView);
+            createorder_gbox.Controls.Add(numericUpDown_copies);
+            createorder_gbox.Controls.Add(Find_Orderid_lbl_crteoder_grpbox);
+            createorder_gbox.Controls.Add(drplist_cstmrbox);
+            createorder_gbox.Controls.Add(order_id_txtbx1);
+            createorder_gbox.Controls.Add(createorder_btn);
+            createorder_gbox.Controls.Add(copieslbl);
+            createorder_gbox.Controls.Add(cstmr_lbl_crt_order);
+            createorder_gbox.Controls.Add(papersize_lbl);
+            createorder_gbox.Controls.Add(drplist_papersizebox);
+            createorder_gbox.Location = new Point(607, 48);
+            createorder_gbox.Name = "createorder_gbox";
+            createorder_gbox.Size = new Size(706, 462);
+            createorder_gbox.TabIndex = 19;
+            createorder_gbox.TabStop = false;
+            createorder_gbox.Text = "Create Order";
             // 
-            // comboBox3
+            // crte_order_listView
             // 
-            comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(22, 77);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(182, 33);
-            comboBox3.TabIndex = 18;
-            comboBox3.SelectedIndexChanged += comboBox3_SelectedIndexChanged;
-            // 
-            // groupBox3
-            // 
-            groupBox3.Controls.Add(listView1);
-            groupBox3.Controls.Add(Filter);
-            groupBox3.Controls.Add(textBox2);
-            groupBox3.Location = new Point(340, 176);
-            groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(671, 326);
-            groupBox3.TabIndex = 15;
-            groupBox3.TabStop = false;
-            groupBox3.Text = "Orders";
-            groupBox3.Enter += groupBox3_Enter;
-            // 
-            // listView1
-            // 
-            listView1.BackColor = Color.White;
-            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3, columnHeader4, columnHeader5, columnHeader6 });
-            listView1.FullRowSelect = true;
-            listView1.GridLines = true;
-            listView1.Location = new Point(17, 106);
-            listView1.MultiSelect = false;
-            listView1.Name = "listView1";
-            listView1.Size = new Size(632, 195);
-            listView1.TabIndex = 19;
-            listView1.UseCompatibleStateImageBehavior = false;
-            listView1.View = View.Details;
-            listView1.SelectedIndexChanged += listView1_SelectedIndexChanged;
+            crte_order_listView.BackColor = Color.White;
+            crte_order_listView.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3, columnHeader4, columnHeader5, columnHeader6 });
+            crte_order_listView.FullRowSelect = true;
+            crte_order_listView.GridLines = true;
+            crte_order_listView.Location = new Point(22, 215);
+            crte_order_listView.MultiSelect = false;
+            crte_order_listView.Name = "crte_order_listView";
+            crte_order_listView.Size = new Size(660, 230);
+            crte_order_listView.TabIndex = 22;
+            crte_order_listView.UseCompatibleStateImageBehavior = false;
+            crte_order_listView.View = View.Details;
             // 
             // columnHeader1
             // 
-            columnHeader1.Text = "Order";
+            columnHeader1.Text = "Order id";
+            columnHeader1.Width = 100;
             // 
             // columnHeader2
             // 
@@ -257,75 +269,359 @@
             columnHeader6.TextAlign = HorizontalAlignment.Center;
             columnHeader6.Width = 130;
             // 
-            // Filter
+            // numericUpDown_copies
             // 
-            Filter.AutoSize = true;
-            Filter.Location = new Point(22, 42);
-            Filter.Name = "Filter";
-            Filter.Size = new Size(106, 25);
-            Filter.TabIndex = 17;
-            Filter.Text = "Filter Name:";
-            Filter.Click += Filter_Click;
+            numericUpDown_copies.Location = new Point(387, 76);
+            numericUpDown_copies.Name = "numericUpDown_copies";
+            numericUpDown_copies.Size = new Size(134, 31);
+            numericUpDown_copies.TabIndex = 16;
             // 
-            // textBox2
+            // Find_Orderid_lbl_crteoder_grpbox
             // 
-            textBox2.Location = new Point(152, 39);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(497, 31);
-            textBox2.TabIndex = 16;
+            Find_Orderid_lbl_crteoder_grpbox.AutoSize = true;
+            Find_Orderid_lbl_crteoder_grpbox.Location = new Point(22, 170);
+            Find_Orderid_lbl_crteoder_grpbox.Name = "Find_Orderid_lbl_crteoder_grpbox";
+            Find_Orderid_lbl_crteoder_grpbox.Size = new Size(124, 25);
+            Find_Orderid_lbl_crteoder_grpbox.TabIndex = 21;
+            Find_Orderid_lbl_crteoder_grpbox.Text = "Find Order ID:";
             // 
-            // numericUpDown1
+            // drplist_cstmrbox
             // 
-            numericUpDown1.Location = new Point(387, 76);
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(134, 31);
-            numericUpDown1.TabIndex = 16;
+            drplist_cstmrbox.DropDownStyle = ComboBoxStyle.DropDownList;
+            drplist_cstmrbox.FormattingEnabled = true;
+            drplist_cstmrbox.Location = new Point(22, 77);
+            drplist_cstmrbox.Name = "drplist_cstmrbox";
+            drplist_cstmrbox.Size = new Size(182, 33);
+            drplist_cstmrbox.TabIndex = 18;
+            // 
+            // order_id_txtbx1
+            // 
+            order_id_txtbx1.Location = new Point(168, 170);
+            order_id_txtbx1.Name = "order_id_txtbx1";
+            order_id_txtbx1.Size = new Size(497, 31);
+            order_id_txtbx1.TabIndex = 20;
+            order_id_txtbx1.TextChanged += textBox3_TextChanged;
+            // 
+            // createorder_btn
+            // 
+            createorder_btn.AccessibleRole = AccessibleRole.WhiteSpace;
+            createorder_btn.BackColor = Color.Gray;
+            createorder_btn.ForeColor = Color.Black;
+            createorder_btn.Location = new Point(541, 75);
+            createorder_btn.Name = "createorder_btn";
+            createorder_btn.Size = new Size(124, 34);
+            createorder_btn.TabIndex = 15;
+            createorder_btn.Text = "Create Order";
+            createorder_btn.UseVisualStyleBackColor = false;
+            createorder_btn.Click += button5_Click;
+            // 
+            // copieslbl
+            // 
+            copieslbl.AutoSize = true;
+            copieslbl.Location = new Point(387, 39);
+            copieslbl.Name = "copieslbl";
+            copieslbl.RightToLeft = RightToLeft.Yes;
+            copieslbl.Size = new Size(66, 25);
+            copieslbl.TabIndex = 16;
+            copieslbl.Text = "Copies";
+            // 
+            // cstmr_lbl_crt_order
+            // 
+            cstmr_lbl_crt_order.AutoSize = true;
+            cstmr_lbl_crt_order.Location = new Point(22, 39);
+            cstmr_lbl_crt_order.Name = "cstmr_lbl_crt_order";
+            cstmr_lbl_crt_order.Size = new Size(89, 25);
+            cstmr_lbl_crt_order.TabIndex = 15;
+            cstmr_lbl_crt_order.Text = "Customer";
+            // 
+            // papersize_lbl
+            // 
+            papersize_lbl.AutoSize = true;
+            papersize_lbl.Location = new Point(238, 39);
+            papersize_lbl.Name = "papersize_lbl";
+            papersize_lbl.RightToLeft = RightToLeft.Yes;
+            papersize_lbl.Size = new Size(92, 25);
+            papersize_lbl.TabIndex = 15;
+            papersize_lbl.Text = "Paper Size";
+            // 
+            // drplist_papersizebox
+            // 
+            drplist_papersizebox.DropDownStyle = ComboBoxStyle.DropDownList;
+            drplist_papersizebox.FormattingEnabled = true;
+            drplist_papersizebox.Items.AddRange(new object[] { "Short", "Long/legal", "A4" });
+            drplist_papersizebox.Location = new Point(238, 76);
+            drplist_papersizebox.Name = "drplist_papersizebox";
+            drplist_papersizebox.Size = new Size(132, 33);
+            drplist_papersizebox.TabIndex = 12;
+            // 
+            // ctmrgroupbx
+            // 
+            ctmrgroupbx.Controls.Add(addbtn);
+            ctmrgroupbx.Controls.Add(listBox3);
+            ctmrgroupbx.Controls.Add(ctmr_namelbl);
+            ctmrgroupbx.Controls.Add(cstmr_txtbx);
+            ctmrgroupbx.Location = new Point(25, 48);
+            ctmrgroupbx.Name = "ctmrgroupbx";
+            ctmrgroupbx.Size = new Size(267, 462);
+            ctmrgroupbx.TabIndex = 12;
+            ctmrgroupbx.TabStop = false;
+            ctmrgroupbx.Text = "Customer";
+            // 
+            // addbtn
+            // 
+            addbtn.BackColor = Color.Gray;
+            addbtn.Location = new Point(15, 115);
+            addbtn.Name = "addbtn";
+            addbtn.Size = new Size(235, 34);
+            addbtn.TabIndex = 13;
+            addbtn.Text = "Add";
+            addbtn.UseVisualStyleBackColor = false;
+            addbtn.Click += button4_Click;
+            // 
+            // listBox3
+            // 
+            listBox3.BorderStyle = BorderStyle.FixedSingle;
+            listBox3.Font = new Font("Microsoft Sans Serif", 8.25F);
+            listBox3.ForeColor = Color.Black;
+            listBox3.FormattingEnabled = true;
+            listBox3.Location = new Point(15, 170);
+            listBox3.Name = "listBox3";
+            listBox3.Size = new Size(235, 262);
+            listBox3.TabIndex = 14;
+            // 
+            // ctmr_namelbl
+            // 
+            ctmr_namelbl.AutoSize = true;
+            ctmr_namelbl.Location = new Point(15, 39);
+            ctmr_namelbl.Name = "ctmr_namelbl";
+            ctmr_namelbl.Size = new Size(141, 25);
+            ctmr_namelbl.TabIndex = 12;
+            ctmr_namelbl.Text = "Customer Name";
+            // 
+            // cstmr_txtbx
+            // 
+            cstmr_txtbx.Location = new Point(15, 78);
+            cstmr_txtbx.Name = "cstmr_txtbx";
+            cstmr_txtbx.Size = new Size(235, 31);
+            cstmr_txtbx.TabIndex = 15;
+            // 
+            // tabPage2
+            // 
+            tabPage2.BackColor = Color.FromArgb(255, 192, 192);
+            tabPage2.Controls.Add(Orders_grpbx);
+            tabPage2.Location = new Point(4, 34);
+            tabPage2.Name = "tabPage2";
+            tabPage2.Padding = new Padding(3);
+            tabPage2.Size = new Size(1247, 551);
+            tabPage2.TabIndex = 1;
+            tabPage2.Text = "Orders";
+            // 
+            // Orders_grpbx
+            // 
+            Orders_grpbx.Controls.Add(Find_Orderid_lbl_Orders_grpbox);
+            Orders_grpbx.Controls.Add(order_id_txtbx2);
+            Orders_grpbx.Controls.Add(filter_name);
+            Orders_grpbx.Controls.Add(filter_name_txtbx);
+            Orders_grpbx.Controls.Add(label11);
+            Orders_grpbx.Controls.Add(comboBox2);
+            Orders_grpbx.Controls.Add(button6);
+            Orders_grpbx.Controls.Add(listView2);
+            Orders_grpbx.Location = new Point(119, 44);
+            Orders_grpbx.Name = "Orders_grpbx";
+            Orders_grpbx.Size = new Size(984, 452);
+            Orders_grpbx.TabIndex = 21;
+            Orders_grpbx.TabStop = false;
+            Orders_grpbx.Text = "Orders";
+            Orders_grpbx.Enter += groupBox7_Enter;
+            // 
+            // Find_Orderid_lbl_Orders_grpbox
+            // 
+            Find_Orderid_lbl_Orders_grpbox.AutoSize = true;
+            Find_Orderid_lbl_Orders_grpbox.Location = new Point(595, 61);
+            Find_Orderid_lbl_Orders_grpbox.Name = "Find_Orderid_lbl_Orders_grpbox";
+            Find_Orderid_lbl_Orders_grpbox.Size = new Size(124, 25);
+            Find_Orderid_lbl_Orders_grpbox.TabIndex = 23;
+            Find_Orderid_lbl_Orders_grpbox.Text = "Find Order ID:";
+            Find_Orderid_lbl_Orders_grpbox.Click += label2_Click;
+            // 
+            // order_id_txtbx2
+            // 
+            order_id_txtbx2.Location = new Point(725, 55);
+            order_id_txtbx2.Name = "order_id_txtbx2";
+            order_id_txtbx2.Size = new Size(133, 31);
+            order_id_txtbx2.TabIndex = 22;
+            order_id_txtbx2.TextChanged += textBox6_TextChanged;
+            // 
+            // filter_name
+            // 
+            filter_name.AutoSize = true;
+            filter_name.Location = new Point(98, 55);
+            filter_name.Name = "filter_name";
+            filter_name.Size = new Size(106, 25);
+            filter_name.TabIndex = 17;
+            filter_name.Text = "Filter Name:";
+            // 
+            // filter_name_txtbx
+            // 
+            filter_name_txtbx.Location = new Point(210, 55);
+            filter_name_txtbx.Name = "filter_name_txtbx";
+            filter_name_txtbx.Size = new Size(340, 31);
+            filter_name_txtbx.TabIndex = 16;
+            filter_name_txtbx.TextChanged += textBox5_TextChanged;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Location = new Point(98, 372);
+            label11.Name = "label11";
+            label11.Size = new Size(180, 25);
+            label11.TabIndex = 20;
+            label11.Text = "Set selected order to:";
+            // 
+            // comboBox2
+            // 
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(290, 369);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(260, 33);
+            comboBox2.TabIndex = 21;
+            // 
+            // button6
+            // 
+            button6.BackColor = Color.Gray;
+            button6.Location = new Point(576, 365);
+            button6.Name = "button6";
+            button6.Size = new Size(163, 39);
+            button6.TabIndex = 22;
+            button6.Text = "Update status";
+            button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
+            // 
+            // listView2
+            // 
+            listView2.BackColor = Color.White;
+            listView2.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader9, columnHeader10, columnHeader11, columnHeader12 });
+            listView2.FullRowSelect = true;
+            listView2.GridLines = true;
+            listView2.Location = new Point(98, 105);
+            listView2.MultiSelect = false;
+            listView2.Name = "listView2";
+            listView2.Size = new Size(800, 241);
+            listView2.TabIndex = 19;
+            listView2.UseCompatibleStateImageBehavior = false;
+            listView2.View = View.Details;
+            // 
+            // columnHeader7
+            // 
+            columnHeader7.Text = "Order";
+            columnHeader7.Width = 100;
+            // 
+            // columnHeader8
+            // 
+            columnHeader8.Text = "Customer";
+            columnHeader8.TextAlign = HorizontalAlignment.Center;
+            columnHeader8.Width = 250;
+            // 
+            // columnHeader9
+            // 
+            columnHeader9.Text = "Size";
+            columnHeader9.TextAlign = HorizontalAlignment.Center;
+            columnHeader9.Width = 100;
+            // 
+            // columnHeader10
+            // 
+            columnHeader10.Text = "Copies";
+            columnHeader10.TextAlign = HorizontalAlignment.Center;
+            columnHeader10.Width = 100;
+            // 
+            // columnHeader11
+            // 
+            columnHeader11.Text = "Price";
+            columnHeader11.TextAlign = HorizontalAlignment.Center;
+            columnHeader11.Width = 100;
+            // 
+            // columnHeader12
+            // 
+            columnHeader12.Text = "Status";
+            columnHeader12.TextAlign = HorizontalAlignment.Center;
+            columnHeader12.Width = 150;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
-            ClientSize = new Size(1023, 514);
-            Controls.Add(groupBox3);
-            Controls.Add(groupBox1);
-            Controls.Add(groupBox2);
+            ClientSize = new Size(1255, 589);
+            Controls.Add(tabcontrol);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
-            groupBox2.ResumeLayout(false);
-            groupBox2.PerformLayout();
-            groupBox3.ResumeLayout(false);
-            groupBox3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            tabcontrol.ResumeLayout(false);
+            tabPage3.ResumeLayout(false);
+            tabPage3.PerformLayout();
+            tabPage1.ResumeLayout(false);
+            menu_groupbx.ResumeLayout(false);
+            menu_groupbx.PerformLayout();
+            createorder_gbox.ResumeLayout(false);
+            createorder_gbox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)numericUpDown_copies).EndInit();
+            ctmrgroupbx.ResumeLayout(false);
+            ctmrgroupbx.PerformLayout();
+            tabPage2.ResumeLayout(false);
+            Orders_grpbx.ResumeLayout(false);
+            Orders_grpbx.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
-        private GroupBox groupBox1;
-        private ListBox listBox1;
-        private Button button1;
-        private Label label1;
-        private ComboBox comboBox1;
-        private Label label2;
-        private Label label3;
-        private Label label4;
-        private TextBox textBox1;
-        private GroupBox groupBox2;
-        private Button button2;
-        private GroupBox groupBox3;
-        private Label Filter;
-        private TextBox textBox2;
-        private ListView listView1;
+        private TabControl tabcontrol;
+        private TabPage tabPage2;
+        private TabPage tabPage1;
+        private GroupBox Orders_grpbx;
+        private ListView listView2;
+        private ColumnHeader columnHeader7;
+        private ColumnHeader columnHeader8;
+        private ColumnHeader columnHeader9;
+        private ColumnHeader columnHeader10;
+        private ColumnHeader columnHeader11;
+        private ColumnHeader columnHeader12;
+        private Label filter_name;
+        private TextBox filter_name_txtbx;
+        private Label label11;
+        private ComboBox comboBox2;
+        private Button button6;
+        private GroupBox createorder_gbox;
+        private NumericUpDown numericUpDown_copies;
+        private ComboBox drplist_cstmrbox;
+        private Button createorder_btn;
+        private Label copieslbl;
+        private Label cstmr_lbl_crt_order;
+        private Label papersize_lbl;
+        private ComboBox drplist_papersizebox;
+        private GroupBox ctmrgroupbx;
+        private Button addbtn;
+        private Label ctmr_namelbl;
+        private TextBox cstmr_txtbx;
+        private TabPage tabPage3;
+        private TextBox userbox;
+        private Label Username;
+        private Label Password;
+        private TextBox passbox;
+        private Button loginbtn;
+        private ListView crte_order_listView;
         private ColumnHeader columnHeader1;
         private ColumnHeader columnHeader2;
         private ColumnHeader columnHeader3;
         private ColumnHeader columnHeader4;
         private ColumnHeader columnHeader5;
         private ColumnHeader columnHeader6;
-        private ComboBox comboBox3;
-        private NumericUpDown numericUpDown1;
+        private Label Find_Orderid_lbl_crteoder_grpbox;
+        private TextBox order_id_txtbx1;
+        private GroupBox menu_groupbx;
+        private Label lblMenu;
+        private ListBox listBox3;
+        private Label Find_Orderid_lbl_Orders_grpbox;
+        private TextBox order_id_txtbx2;
     }
 }

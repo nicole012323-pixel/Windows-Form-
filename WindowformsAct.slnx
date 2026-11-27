@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../Business Logic/Business Logic.csproj" Id="f99e2f5a-9170-494f-b80b-60c72a722d2f" />
+  <Project Path="WindowformsAct.csproj" />
+</Solution>

@@ -1,152 +1,136 @@
-
-using System;
-using System.Drawing;
-using System.Windows.Forms;
-
-namespace WindowformsAct   
+namespace WindowformsAct
 {
     public partial class Form1 : Form
     {
         public Form1()
-
-
         {
             InitializeComponent();
         }
 
+        // LOGIN BUTTON
+        private void button1_Click(object sender, EventArgs e)
+        {
 
+            // textBox1 = Username, textBox2 = Password
+            if (string.IsNullOrWhiteSpace(userbox.Text) || string.IsNullOrWhiteSpace(passbox.Text))
+            {
+                MessageBox.Show("Please enter your username and password.");
+                userbox.Focus();
+                return;
+            }
+
+
+            // Go to the next tab (0 = Login, 1 = Customer, 2 = Orders)
+            tabcontrol.SelectedIndex = 1;
+        }
 
         // FORM LOAD
         private void Form1_Load(object sender, EventArgs e)
         {
             // CUSTOMER DROPDOWN
-            comboBox3.Items.Clear();
-            comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
+            drplist_cstmrbox.Items.Clear();
 
             // PAPER SIZE DROPDOWN
-            comboBox1.Items.Clear();
-            comboBox1.Items.Add("Short");
-            comboBox1.Items.Add("Long/Legal");
-            comboBox1.Items.Add("A4");
-
-            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBox1.SelectedIndex = 2;
+            drplist_papersizebox.Items.Clear();
+            drplist_papersizebox.Items.Add("Short");
+            drplist_papersizebox.Items.Add("Long/Legal");
+            drplist_papersizebox.Items.Add("A4");
+            drplist_papersizebox.SelectedIndex = 2;
 
             // COPIES
-            numericUpDown1.Minimum = 1;
-            numericUpDown1.Maximum = 50;
-            numericUpDown1.Value = 1;
+            numericUpDown_copies.Minimum = 1;
+            numericUpDown_copies.Maximum = 50;
+            numericUpDown_copies.Value = 1;
 
-            // ORDERS TABLE
-            listView1.View = View.Details;
-            listView1.FullRowSelect = true;
-            listView1.GridLines = true;
+            // ORDER STATUS DROPDOWN
+            comboBox2.Items.Add("Pending");
+            comboBox2.Items.Add("Printing");
+            comboBox2.Items.Add("Done");
+            comboBox2.SelectedIndex = 0;
 
-            // Keep the columns created in Form1.Designer.cs
-
-            // FILTER NAME
-            textBox2.TextChanged += textBox2_TextChanged;
+            // LOGIN: hide the password with dots
+            passbox.UseSystemPasswordChar = true;
         }
 
-        // ADD CUSTOMER
+        // ADD CUSTOMER (our own method, like ComputeTotal)
         private void AddCustomer()
         {
-            string name = textBox1.Text.Trim();
+            string name = cstmr_txtbx.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(name))
             {
                 MessageBox.Show("Please enter a customer name.");
-                textBox1.Focus();
+                cstmr_txtbx.Focus();
                 return;
             }
 
             // Check duplicate customer names
-            foreach (object customer in listBox1.Items)
+            foreach (string customer in listBox3.Items)
             {
-                if (string.Equals(
-                    customer.ToString(),
-                    name,
-                    StringComparison.OrdinalIgnoreCase))
+                if (customer.ToLower() == name.ToLower())
                 {
                     MessageBox.Show("Customer already exists.");
                     return;
                 }
             }
 
-            // Add customer to ListBox
-            listBox1.Items.Add(name);
-
-            // Add customer to Customer ComboBox
-            comboBox3.Items.Add(name);
+            // Add customer to the ListBox and the Customer ComboBox
+            listBox3.Items.Add(name);
+            drplist_cstmrbox.Items.Add(name);
 
             // Automatically select the newly added customer
-            comboBox3.SelectedItem = name;
+            drplist_cstmrbox.SelectedItem = name;
 
-            // Clear TextBox
-            textBox1.Clear();
-            textBox1.Focus();
+            // Clear the TextBox
+            cstmr_txtbx.Clear();
+            cstmr_txtbx.Focus();
 
             MessageBox.Show("Customer added successfully!");
         }
 
         // ADD BUTTON
-        private void button1_Click(object sender, EventArgs e)
+        private void button4_Click(object sender, EventArgs e)
         {
             AddCustomer();
         }
 
         // CREATE ORDER BUTTON
-        private void button2_Click(object sender, EventArgs e)
+        private void button5_Click(object sender, EventArgs e)
         {
             // CHECK CUSTOMER
-            if (comboBox3.SelectedItem == null)
+            if (drplist_cstmrbox.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a customer.");
                 return;
             }
 
             // CHECK PAPER SIZE
-            if (comboBox1.SelectedItem == null)
+            if (drplist_papersizebox.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a paper size.");
                 return;
             }
 
             // GET CUSTOMER, SIZE, AND COPIES
-            string customer = comboBox3.SelectedItem.ToString();
-
-            string size = comboBox1.SelectedItem.ToString();
-
-            int copies = (int)numericUpDown1.Value;
+            string customer = drplist_cstmrbox.SelectedItem.ToString();
+            string size = drplist_papersizebox.SelectedItem.ToString();
+            int copies = (int)numericUpDown_copies.Value;
 
             // PRICE PER COPY
             int pricePerCopy = 0;
 
-            if (size.Equals("Short",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                pricePerCopy = 2;
-            }
-            else if (size.Equals("Long/Legal",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                pricePerCopy = 3;
-            }
-            else if (size.Equals("A4",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                pricePerCopy = 4;
-            }
+            if (size == "Short") pricePerCopy = 2;
+            else if (size == "Long/Legal") pricePerCopy = 3;
+            else if (size == "A4") pricePerCopy = 4;
 
             // CALCULATE TOTAL PRICE
             int totalPrice = pricePerCopy * copies;
 
             // GENERATE ORDER NUMBER
-            int orderNumber = listView1.Items.Count + 1;
+            int orderNumber = listView2.Items.Count + 1;
 
             // CREATE ORDER ROW
-            ListViewItem item =
-                new ListViewItem(orderNumber.ToString());
+            ListViewItem item = new ListViewItem(orderNumber.ToString());
 
             // ADD VALUES IN THE CORRECT COLUMN ORDER
             item.SubItems.Add(customer);
@@ -155,29 +139,69 @@ namespace WindowformsAct
             item.SubItems.Add("₱" + totalPrice.ToString());
             item.SubItems.Add("Pending");
 
-            // ADD TO ORDERS TABLE
-            listView1.Items.Add(item);
+            // ADD TO ORDERS TABLE (Orders tab)
+            listView2.Items.Add(item);
+
+            // ADD THE SAME ORDER TO THE CUSTOMER TAB TABLE
+            // The status stays empty until the order is updated in the Orders tab
+            ListViewItem customerItem = new ListViewItem(orderNumber.ToString());
+            customerItem.SubItems.Add(customer);
+            customerItem.SubItems.Add(size);
+            customerItem.SubItems.Add(copies.ToString());
+            customerItem.SubItems.Add("₱" + totalPrice.ToString());
+            customerItem.SubItems.Add("");
+            crte_order_listView.Items.Add(customerItem);
 
             MessageBox.Show("Order created successfully!");
 
             // RESET CREATE ORDER INPUTS
-            comboBox3.SelectedIndex = -1;
-            comboBox1.SelectedIndex = 2;
-            numericUpDown1.Value = 1;
+            drplist_cstmrbox.SelectedIndex = -1;
+            drplist_papersizebox.SelectedIndex = 2;
+            numericUpDown_copies.Value = 1;
         }
 
-        // FILTER ORDERS BY CUSTOMER NAME
-        private void textBox2_TextChanged(object sender, EventArgs e)
+        // UPDATE STATUS BUTTON
+        private void button6_Click(object sender, EventArgs e)
         {
-            string filter = textBox2.Text.Trim();
-
-            foreach (ListViewItem item in listView1.Items)
+            // CHECK THAT AN ORDER IS SELECTED
+            if (listView2.SelectedItems.Count == 0)
             {
-                string customer = item.SubItems[1].Text;
+                MessageBox.Show("Select an order to update.");
+                return;
+            }
 
-                if (customer.IndexOf(
-                    filter,
-                    StringComparison.OrdinalIgnoreCase) >= 0)
+            // CHECK THAT A STATUS IS SELECTED
+            if (comboBox2.SelectedIndex == -1)
+            {
+                MessageBox.Show("Select a status.");
+                return;
+            }
+
+            // CHANGE THE STATUS COLUMN (the 6th column, index 5)
+            ListViewItem selected = listView2.SelectedItems[0];
+            string status = comboBox2.SelectedItem.ToString();
+            selected.SubItems[5].Text = status;
+
+            // SHOW THE STATUS IN THE CUSTOMER TAB TOO (same order number)
+            foreach (ListViewItem row in crte_order_listView.Items)
+            {
+                if (row.SubItems[0].Text == selected.SubItems[0].Text)
+                {
+                    row.SubItems[5].Text = status;
+                }
+            }
+
+            MessageBox.Show("Order status updated!");
+        }
+
+        // FIND ORDER ID (Customer tab)
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+            string keyword = order_id_txtbx1.Text.Trim();
+
+            foreach (ListViewItem item in crte_order_listView.Items)
+            {
+                if (item.SubItems[0].Text.Contains(keyword))
                 {
                     item.BackColor = Color.LightYellow;
                 }
@@ -188,69 +212,78 @@ namespace WindowformsAct
             }
         }
 
-        // OTHER DESIGNER EVENTS
-        private void flowLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        // FILTER ORDERS BY CUSTOMER NAME
+        private void textBox5_TextChanged(object sender, EventArgs e)
+        {
+            string keyword = filter_name_txtbx.Text.Trim().ToLower();
+
+            foreach (ListViewItem item in listView2.Items)
+            {
+                string customer = item.SubItems[1].Text.ToLower();
+
+                if (customer.Contains(keyword))
+                {
+                    item.BackColor = Color.LightYellow;
+                }
+                else
+                {
+                    item.BackColor = Color.White;
+                }
+            }
+        }
+
+        // EVENT HANDLERS STILL REFERENCED BY THE DESIGNER (Login tab)
+        private void label1_Click(object sender, EventArgs e)
         {
         }
 
-        private void splitContainer1_Panel2_Paint(object sender, PaintEventArgs e)
+        private void textBox1_TextChanged_1(object sender, EventArgs e)
         {
         }
 
-        private void splitContainer1_Panel1_Paint(object sender, PaintEventArgs e)
+        private void textBox2_TextChanged_1(object sender, EventArgs e)
         {
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        private void Password_Click(object sender, EventArgs e)
         {
         }
 
-        private void checkBox3_CheckedChanged(object sender, EventArgs e)
+        private void lblMenu_Click(object sender, EventArgs e)
         {
-        }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
-        {
-        }
-
-        private void checkBox1_CheckedChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void comboBox3_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void groupBox2_Enter(object sender, EventArgs e)
-        {
-        }
-
-        private void groupBox3_Enter(object sender, EventArgs e)
-        {
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
+
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        private void label2_TextChanged(object sender, EventArgs e)
         {
+
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        private void textBox6_TextChanged(object sender, EventArgs e)
         {
+            string keyword = order_id_txtbx2.Text.Trim();
+
+            foreach (ListViewItem item in listView2.Items)
+            {
+                if (item.SubItems[0].Text.Contains(keyword))
+                {
+                    item.BackColor = Color.LightYellow;
+                }
+                else
+                {
+                    item.BackColor = Color.White;
+                }
+            }
         }
 
-        private void Filter_Click(object sender, EventArgs e)
+        private void groupBox7_Enter(object sender, EventArgs e)
         {
+
         }
     }
 }
