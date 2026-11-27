@@ -9,12 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-
-
-  </ItemGroup>
-
-  <ItemGroup>
-
+    <ProjectReference Include="..\WindowformsAct.BusinessLayer\WindowformsAct.BusinessLayer.csproj" />
+    <ProjectReference Include="..\WindowformsAct.DataLayer\WindowformsAct.DataLayer.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,5 @@
 <Solution>
-  <Project Path="../Business Logic/Business Logic.csproj" Id="f99e2f5a-9170-494f-b80b-60c72a722d2f" />
+  <Project Path="../WindowformsAct.BusinessLayer/WindowformsAct.BusinessLayer.csproj" Id="7f6b343d-de67-4580-922b-8c785f855936" />
+  <Project Path="../WindowformsAct.DataLayer/WindowformsAct.DataLayer.csproj" Id="4423bff5-4260-4fad-9274-9451e41e6f7e" />
   <Project Path="WindowformsAct.csproj" />
 </Solution>

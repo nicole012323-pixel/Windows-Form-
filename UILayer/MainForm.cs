@@ -1,0 +1,169 @@
+using WindowformsAct.BusinessLayer;
+using WindowformsAct.DataLayer;
+
+namespace WindowformsAct.UILayer
+{
+    public partial class MainForm : Form
+    {
+        private readonly CustomerService customerService = new CustomerService();
+        private readonly OrderService orderService = new OrderService();
+
+        public MainForm()
+        {
+            InitializeComponent();
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            drplist_papersizebox.Items.AddRange(orderService.GetPaperSizes());
+            drplist_papersizebox.SelectedIndex = 2;
+
+            drplist_statusbox.Items.AddRange(orderService.GetStatuses());
+            drplist_statusbox.SelectedIndex = 0;
+
+            numericUpDown_copies.Minimum = 1;
+            numericUpDown_copies.Maximum = 50;
+            numericUpDown_copies.Value = 1;
+        }
+
+        // CUSTOMER TAB
+
+        private void addbtn_Click(object sender, EventArgs e)
+        {
+            string name = cstmr_txtbx.Text.Trim();
+            string error = customerService.AddCustomer(name);
+
+            if (error != "")
+            {
+                MessageBox.Show(error);
+                cstmr_txtbx.Focus();
+                return;
+            }
+
+            listBox3.Items.Add(name);
+            drplist_cstmrbox.Items.Add(name);
+            drplist_cstmrbox.SelectedItem = name;
+
+            cstmr_txtbx.Clear();
+            cstmr_txtbx.Focus();
+
+            MessageBox.Show("Customer added successfully!");
+        }
+
+        private void createorder_btn_Click(object sender, EventArgs e)
+        {
+            if (drplist_cstmrbox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a customer.");
+                return;
+            }
+
+            if (drplist_papersizebox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a paper size.");
+                return;
+            }
+
+            string customer = drplist_cstmrbox.SelectedItem.ToString();
+            string size = drplist_papersizebox.SelectedItem.ToString();
+            int copies = (int)numericUpDown_copies.Value;
+
+            Order order = orderService.CreateOrder(customer, size, copies);
+            AddOrderRows(order);
+
+            MessageBox.Show("Order created successfully!");
+
+            drplist_cstmrbox.SelectedIndex = -1;
+            drplist_papersizebox.SelectedIndex = 2;
+            numericUpDown_copies.Value = 1;
+        }
+
+        // Adds the order to the Orders tab table and to the Customer tab table
+        private void AddOrderRows(Order order)
+        {
+            ListViewItem ownerRow = new ListViewItem(order.Id.ToString());
+            ownerRow.SubItems.Add(order.CustomerName);
+            ownerRow.SubItems.Add(order.PaperSize);
+            ownerRow.SubItems.Add(order.Copies.ToString());
+            ownerRow.SubItems.Add("₱" + order.TotalPrice);
+            ownerRow.SubItems.Add(order.Status);
+            listView1.Items.Add(ownerRow);
+
+            ListViewItem customerRow = new ListViewItem(order.Id.ToString());
+            customerRow.SubItems.Add(order.CustomerName);
+            customerRow.SubItems.Add(order.PaperSize);
+            customerRow.SubItems.Add(order.Copies.ToString());
+            customerRow.SubItems.Add("₱" + order.TotalPrice);
+            customerRow.SubItems.Add(order.StatusUpdated ? order.Status : "");
+            crte_order_listView.Items.Add(customerRow);
+        }
+
+        private void order_id_txtbx1_TextChanged(object sender, EventArgs e)
+        {
+            Highlight(crte_order_listView, 0, order_id_txtbx1.Text);
+        }
+
+        // ORDERS TAB
+
+        private void updatebtn_Click(object sender, EventArgs e)
+        {
+            if (listView1.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Select an order to update.");
+                return;
+            }
+
+            if (drplist_statusbox.SelectedIndex == -1)
+            {
+                MessageBox.Show("Select a status.");
+                return;
+            }
+
+            ListViewItem selected = listView1.SelectedItems[0];
+            int orderId = int.Parse(selected.SubItems[0].Text);
+            string status = drplist_statusbox.SelectedItem.ToString();
+
+            orderService.UpdateStatus(orderId, status);
+
+            selected.SubItems[5].Text = status;
+
+            foreach (ListViewItem row in crte_order_listView.Items)
+            {
+                if (row.SubItems[0].Text == selected.SubItems[0].Text)
+                {
+                    row.SubItems[5].Text = status;
+                }
+            }
+
+            MessageBox.Show("Order status updated!");
+        }
+
+        private void order_id_txtbx2_TextChanged(object sender, EventArgs e)
+        {
+            Highlight(listView1, 0, order_id_txtbx2.Text);
+        }
+
+        private void filter_name_txtbx_TextChanged(object sender, EventArgs e)
+        {
+            Highlight(listView1, 1, filter_name_txtbx.Text);
+        }
+
+        // Colors the rows whose chosen column contains the typed text
+        private void Highlight(ListView table, int column, string keyword)
+        {
+            keyword = keyword.Trim().ToLower();
+
+            foreach (ListViewItem row in table.Items)
+            {
+                if (row.SubItems[column].Text.ToLower().Contains(keyword))
+                {
+                    row.BackColor = Color.LightYellow;
+                }
+                else
+                {
+                    row.BackColor = Color.White;
+                }
+            }
+        }
+    }
+}
