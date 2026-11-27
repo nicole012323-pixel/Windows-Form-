@@ -1,0 +1,34 @@
+using WindowformsAct.DataLayer;
+
+namespace WindowformsAct.BusinessLayer
+{
+    public class CustomerService
+    {
+        private readonly CustomerRepository repository = new CustomerRepository();
+
+        // Returns an error message, or "" when the customer was added
+        public string AddCustomer(string name)
+        {
+            name = name.Trim();
+
+            if (name == "")
+            {
+                return "Please enter a customer name.";
+            }
+
+            foreach (Customer existing in repository.GetAll())
+            {
+                if (existing.Name.ToLower() == name.ToLower())
+                {
+                    return "Customer already exists.";
+                }
+            }
+
+            Customer customer = new Customer();
+            customer.Name = name;
+            repository.Add(customer);
+
+            return "";
+        }
+    }
+}

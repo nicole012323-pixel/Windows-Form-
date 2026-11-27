@@ -8,9 +8,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!-- Nested layer projects live inside this folder, so keep the default globs from pulling their files in -->
   <ItemGroup>
-    <ProjectReference Include="..\WindowformsAct.BusinessLayer\WindowformsAct.BusinessLayer.csproj" />
-    <ProjectReference Include="..\WindowformsAct.DataLayer\WindowformsAct.DataLayer.csproj" />
+    <Compile Remove="WindowformsAct.BusinessLayer\**" />
+    <Compile Remove="WindowformsAct.DataLayer\**" />
+    <EmbeddedResource Remove="WindowformsAct.BusinessLayer\**" />
+    <EmbeddedResource Remove="WindowformsAct.DataLayer\**" />
+    <None Remove="WindowformsAct.BusinessLayer\**" />
+    <None Remove="WindowformsAct.DataLayer\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="WindowformsAct.BusinessLayer\WindowformsAct.BusinessLayer.csproj" />
+    <ProjectReference Include="WindowformsAct.DataLayer\WindowformsAct.DataLayer.csproj" />
   </ItemGroup>
 
   <ItemGroup>
