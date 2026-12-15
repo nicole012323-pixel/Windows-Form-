@@ -6,6 +6,18 @@ namespace WindowformsAct.BusinessLayer
     {
         private readonly CustomerRepository repository = new CustomerRepository();
 
+        public List<string> GetNames()
+        {
+            List<string> names = new List<string>();
+
+            foreach (Customer customer in repository.GetAll())
+            {
+                names.Add(customer.Name);
+            }
+
+            return names;
+        }
+
         // Returns an error message, or "" when the customer was added
         public string AddCustomer(string name)
         {

@@ -16,6 +16,11 @@ namespace WindowformsAct.BusinessLayer
             return new string[] { "Pending", "Printing", "Done" };
         }
 
+        public List<Order> GetAll()
+        {
+            return repository.GetAll();
+        }
+
         public int GetPricePerCopy(string size)
         {
             if (size == "Short") return 2;

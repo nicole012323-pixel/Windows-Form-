@@ -1,6 +1,4 @@
-using WindowformsAct.UILayer;
-
-namespace WindowformsAct
+namespace WindowformsAct.UILayer
 {
     internal static class Program
     {

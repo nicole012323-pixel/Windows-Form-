@@ -1,4 +1,4 @@
-﻿namespace WindowformsAct.UILayer
+namespace WindowformsAct.UILayer
 {
     partial class MainForm
     {
