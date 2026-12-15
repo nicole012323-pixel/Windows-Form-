@@ -88,7 +88,7 @@ namespace WindowformsAct.UILayer
             tabcontrol.Location = new Point(0, 0);
             tabcontrol.Name = "tabcontrol";
             tabcontrol.SelectedIndex = 0;
-            tabcontrol.Size = new Size(1255, 589);
+            tabcontrol.Size = new Size(1340, 589);
             tabcontrol.TabIndex = 19;
             // 
             // tabPage1
@@ -100,13 +100,14 @@ namespace WindowformsAct.UILayer
             tabPage1.Location = new Point(4, 34);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(1247, 551);
+            tabPage1.Size = new Size(1332, 551);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Customer";
             // 
             // menu_groupbx
             // 
             menu_groupbx.Controls.Add(lblMenu);
+            menu_groupbx.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             menu_groupbx.Location = new Point(320, 48);
             menu_groupbx.Name = "menu_groupbx";
             menu_groupbx.Size = new Size(260, 462);
@@ -137,6 +138,7 @@ namespace WindowformsAct.UILayer
             createorder_gbox.Controls.Add(cstmr_lbl_crt_order);
             createorder_gbox.Controls.Add(papersize_lbl);
             createorder_gbox.Controls.Add(drplist_papersizebox);
+            createorder_gbox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             createorder_gbox.Location = new Point(607, 48);
             createorder_gbox.Name = "createorder_gbox";
             createorder_gbox.Size = new Size(706, 462);
@@ -146,6 +148,7 @@ namespace WindowformsAct.UILayer
             // 
             // crte_order_listView
             // 
+            crte_order_listView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             crte_order_listView.BackColor = Color.White;
             crte_order_listView.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3, columnHeader4, columnHeader5, columnHeader6 });
             crte_order_listView.FullRowSelect = true;
@@ -220,6 +223,7 @@ namespace WindowformsAct.UILayer
             // 
             // order_id_txtbx1
             // 
+            order_id_txtbx1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             order_id_txtbx1.Location = new Point(168, 170);
             order_id_txtbx1.Name = "order_id_txtbx1";
             order_id_txtbx1.Size = new Size(497, 31);
@@ -283,6 +287,7 @@ namespace WindowformsAct.UILayer
             ctmrgroupbx.Controls.Add(listBox3);
             ctmrgroupbx.Controls.Add(ctmr_namelbl);
             ctmrgroupbx.Controls.Add(cstmr_txtbx);
+            ctmrgroupbx.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             ctmrgroupbx.Location = new Point(25, 48);
             ctmrgroupbx.Name = "ctmrgroupbx";
             ctmrgroupbx.Size = new Size(267, 462);
@@ -303,6 +308,7 @@ namespace WindowformsAct.UILayer
             // 
             // listBox3
             // 
+            listBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             listBox3.BorderStyle = BorderStyle.FixedSingle;
             listBox3.Font = new Font("Microsoft Sans Serif", 8.25F);
             listBox3.ForeColor = Color.Black;
@@ -335,7 +341,7 @@ namespace WindowformsAct.UILayer
             tabPage2.Location = new Point(4, 34);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(1247, 551);
+            tabPage2.Size = new Size(1332, 551);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Orders";
             // 
@@ -349,9 +355,10 @@ namespace WindowformsAct.UILayer
             Orders_grpbx.Controls.Add(drplist_statusbox);
             Orders_grpbx.Controls.Add(updatebtn);
             Orders_grpbx.Controls.Add(listView1);
-            Orders_grpbx.Location = new Point(119, 44);
+            Orders_grpbx.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            Orders_grpbx.Location = new Point(25, 44);
             Orders_grpbx.Name = "Orders_grpbx";
-            Orders_grpbx.Size = new Size(984, 452);
+            Orders_grpbx.Size = new Size(1282, 482);
             Orders_grpbx.TabIndex = 21;
             Orders_grpbx.TabStop = false;
             Orders_grpbx.Text = "Orders";
@@ -359,7 +366,8 @@ namespace WindowformsAct.UILayer
             // Find_Orderid_lbl_Orders_grpbox
             // 
             Find_Orderid_lbl_Orders_grpbox.AutoSize = true;
-            Find_Orderid_lbl_Orders_grpbox.Location = new Point(595, 61);
+            Find_Orderid_lbl_Orders_grpbox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Find_Orderid_lbl_Orders_grpbox.Location = new Point(994, 61);
             Find_Orderid_lbl_Orders_grpbox.Name = "Find_Orderid_lbl_Orders_grpbox";
             Find_Orderid_lbl_Orders_grpbox.Size = new Size(124, 25);
             Find_Orderid_lbl_Orders_grpbox.TabIndex = 23;
@@ -367,7 +375,8 @@ namespace WindowformsAct.UILayer
             // 
             // order_id_txtbx2
             // 
-            order_id_txtbx2.Location = new Point(725, 55);
+            order_id_txtbx2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            order_id_txtbx2.Location = new Point(1124, 55);
             order_id_txtbx2.Name = "order_id_txtbx2";
             order_id_txtbx2.Size = new Size(133, 31);
             order_id_txtbx2.TabIndex = 22;
@@ -376,7 +385,7 @@ namespace WindowformsAct.UILayer
             // filter_name
             // 
             filter_name.AutoSize = true;
-            filter_name.Location = new Point(98, 55);
+            filter_name.Location = new Point(25, 55);
             filter_name.Name = "filter_name";
             filter_name.Size = new Size(106, 25);
             filter_name.TabIndex = 17;
@@ -384,7 +393,7 @@ namespace WindowformsAct.UILayer
             // 
             // filter_name_txtbx
             // 
-            filter_name_txtbx.Location = new Point(210, 55);
+            filter_name_txtbx.Location = new Point(137, 55);
             filter_name_txtbx.Name = "filter_name_txtbx";
             filter_name_txtbx.Size = new Size(340, 31);
             filter_name_txtbx.TabIndex = 16;
@@ -393,7 +402,8 @@ namespace WindowformsAct.UILayer
             // label11
             // 
             label11.AutoSize = true;
-            label11.Location = new Point(98, 372);
+            label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label11.Location = new Point(25, 427);
             label11.Name = "label11";
             label11.Size = new Size(180, 25);
             label11.TabIndex = 20;
@@ -403,7 +413,8 @@ namespace WindowformsAct.UILayer
             // 
             drplist_statusbox.DropDownStyle = ComboBoxStyle.DropDownList;
             drplist_statusbox.FormattingEnabled = true;
-            drplist_statusbox.Location = new Point(290, 369);
+            drplist_statusbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            drplist_statusbox.Location = new Point(217, 424);
             drplist_statusbox.Name = "drplist_statusbox";
             drplist_statusbox.Size = new Size(260, 33);
             drplist_statusbox.TabIndex = 21;
@@ -411,7 +422,8 @@ namespace WindowformsAct.UILayer
             // updatebtn
             // 
             updatebtn.BackColor = Color.Gray;
-            updatebtn.Location = new Point(576, 365);
+            updatebtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            updatebtn.Location = new Point(503, 420);
             updatebtn.Name = "updatebtn";
             updatebtn.Size = new Size(163, 39);
             updatebtn.TabIndex = 22;
@@ -421,14 +433,15 @@ namespace WindowformsAct.UILayer
             // 
             // listView1
             // 
+            listView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             listView1.BackColor = Color.White;
             listView1.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader9, columnHeader10, columnHeader11, columnHeader12 });
             listView1.FullRowSelect = true;
             listView1.GridLines = true;
-            listView1.Location = new Point(98, 105);
+            listView1.Location = new Point(25, 105);
             listView1.MultiSelect = false;
             listView1.Name = "listView1";
-            listView1.Size = new Size(800, 241);
+            listView1.Size = new Size(1232, 290);
             listView1.TabIndex = 19;
             listView1.UseCompatibleStateImageBehavior = false;
             listView1.View = View.Details;
@@ -473,7 +486,7 @@ namespace WindowformsAct.UILayer
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 192);
-            ClientSize = new Size(1255, 589);
+            ClientSize = new Size(1340, 589);
             Controls.Add(tabcontrol);
             Name = "MainForm";
             Text = "Printing Shop";

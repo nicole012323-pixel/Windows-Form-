@@ -24,6 +24,40 @@ namespace WindowformsAct.UILayer
             numericUpDown_copies.Minimum = 1;
             numericUpDown_copies.Maximum = 50;
             numericUpDown_copies.Value = 1;
+
+            SetupAutoColumns(listView1);
+            SetupAutoColumns(crte_order_listView);
+        }
+
+        // Makes the table columns stretch with the table when the window is resized or maximized
+        private void SetupAutoColumns(ListView table)
+        {
+            foreach (ColumnHeader column in table.Columns)
+            {
+                column.Tag = column.Width;
+            }
+
+            table.Resize += (s, e) => FitColumns(table);
+            FitColumns(table);
+        }
+
+        private void FitColumns(ListView table)
+        {
+            int baseTotal = 0;
+
+            foreach (ColumnHeader column in table.Columns)
+            {
+                baseTotal += (int)column.Tag!;
+            }
+
+            int available = table.ClientSize.Width;
+
+            if (available <= 0 || baseTotal == 0) return;
+
+            foreach (ColumnHeader column in table.Columns)
+            {
+                column.Width = (int)column.Tag! * available / baseTotal;
+            }
         }
 
         // CUSTOMER TAB
