@@ -19,6 +19,15 @@ namespace WindowformsAct.UILayer
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            string databaseError = Database.TestConnection();
+
+            if (databaseError != "")
+            {
+                MessageBox.Show(databaseError, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Close();
+                return;
+            }
+
             drplist_papersizebox.Items.AddRange(orderService.GetPaperSizes());
             drplist_papersizebox.SelectedIndex = 2;
 
@@ -31,6 +40,30 @@ namespace WindowformsAct.UILayer
 
             SetupAutoColumns(listView1);
             SetupAutoColumns(crte_order_listView);
+
+            LoadSavedData();
+        }
+
+        // Fills the customer list, the customer drop-down and both order tables from the database
+        private void LoadSavedData()
+        {
+            try
+            {
+                foreach (string name in customerService.GetNames())
+                {
+                    listBox3.Items.Add(name);
+                    drplist_cstmrbox.Items.Add(name);
+                }
+
+                foreach (Order order in orderService.GetAll())
+                {
+                    AddOrderRows(order);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load saved data.\n" + ex.Message, "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // Makes the table columns stretch with the table when the window is resized or maximized

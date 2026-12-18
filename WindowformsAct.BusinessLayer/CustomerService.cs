@@ -40,17 +40,24 @@ namespace WindowformsAct.BusinessLayer
                 return "Please enter a customer name.";
             }
 
-            foreach (Customer existing in repository.GetAll())
+            try
             {
-                if (existing.Name.ToLower() == name.ToLower())
+                foreach (Customer existing in repository.GetAll())
                 {
-                    return "Customer already exists.";
+                    if (existing.Name.ToLower() == name.ToLower())
+                    {
+                        return "Customer already exists.";
+                    }
                 }
-            }
 
-            Customer customer = new Customer();
-            customer.Name = name;
-            repository.Add(customer);
+                Customer customer = new Customer();
+                customer.Name = name;
+                repository.Add(customer);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
 
             return "";
         }

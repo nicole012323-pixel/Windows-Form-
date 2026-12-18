@@ -15,6 +15,14 @@ namespace WindowformsAct.ConsoleApp
             Console.OutputEncoding = Encoding.UTF8;
             Console.Title = "Printing Shop";
 
+            string databaseError = Database.TestConnection();
+
+            if (databaseError != "")
+            {
+                Console.WriteLine(databaseError);
+                return;
+            }
+
             Login();
 
             bool running = true;
@@ -182,7 +190,7 @@ namespace WindowformsAct.ConsoleApp
 
             ViewOrders();
             Console.WriteLine();
-            int orderId = ReadInt("Order ID to update: ", 1, orders.Count);
+            int orderId = ReadInt("Order ID to update: ", 1, orders[orders.Count - 1].Id);
 
             string[] statuses = orderService.GetStatuses();
             Console.WriteLine("Statuses:");
@@ -218,7 +226,7 @@ namespace WindowformsAct.ConsoleApp
 
             ViewOrders();
             Console.WriteLine();
-            int orderId = ReadInt("Order ID to pay: ", 1, orders.Count);
+            int orderId = ReadInt("Order ID to pay: ", 1, orders[orders.Count - 1].Id);
 
             Console.Write("Amount paid (₱): ");
 
@@ -252,7 +260,7 @@ namespace WindowformsAct.ConsoleApp
 
             ViewOrders();
             Console.WriteLine();
-            int orderId = ReadInt("Order ID for receipt: ", 1, orders.Count);
+            int orderId = ReadInt("Order ID for receipt: ", 1, orders[orders.Count - 1].Id);
 
             ShowReceiptFor(orderId);
         }

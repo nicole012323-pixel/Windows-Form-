@@ -52,9 +52,16 @@ namespace WindowformsAct.BusinessLayer
                 return "Please select a customer.";
             }
 
-            if (!customerService.Exists(customerName))
+            try
             {
-                return "That customer does not exist. Add the customer first.";
+                if (!customerService.Exists(customerName))
+                {
+                    return "That customer does not exist. Add the customer first.";
+                }
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
             }
 
             if (string.IsNullOrWhiteSpace(size))
@@ -73,13 +80,20 @@ namespace WindowformsAct.BusinessLayer
             }
 
             Order newOrder = new Order();
-            newOrder.Id = repository.GetAll().Count + 1;
             newOrder.CustomerName = customerName.Trim();
             newOrder.PaperSize = size;
             newOrder.Copies = copies;
             newOrder.TotalPrice = GetPricePerCopy(size) * copies;
 
-            repository.Add(newOrder);
+            try
+            {
+                repository.Add(newOrder); // the database assigns the order ID
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+
             order = newOrder;
 
             return "";
@@ -89,6 +103,18 @@ namespace WindowformsAct.BusinessLayer
 
         // Returns an error message, or "" when the status was updated
         public string UpdateStatus(int orderId, string status)
+        {
+            try
+            {
+                return UpdateStatusInternal(orderId, status);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+        }
+
+        private string UpdateStatusInternal(int orderId, string status)
         {
             Order? order = repository.FindById(orderId);
 
@@ -128,6 +154,7 @@ namespace WindowformsAct.BusinessLayer
 
             order.Status = status;
             order.StatusUpdated = true;
+            repository.Update(order);
 
             return "";
         }
@@ -136,6 +163,20 @@ namespace WindowformsAct.BusinessLayer
 
         // Returns an error message, or "" when the payment was recorded (the change is returned in "change")
         public string RecordPayment(int orderId, int amountPaid, out int change)
+        {
+            change = 0;
+
+            try
+            {
+                return RecordPaymentInternal(orderId, amountPaid, out change);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+        }
+
+        private string RecordPaymentInternal(int orderId, int amountPaid, out int change)
         {
             change = 0;
 
@@ -165,6 +206,7 @@ namespace WindowformsAct.BusinessLayer
             order.Change = amountPaid - order.TotalPrice;
             order.IsPaid = true;
             order.PaidAt = DateTime.Now;
+            repository.Update(order);
 
             change = order.Change;
             return "";
@@ -180,7 +222,16 @@ namespace WindowformsAct.BusinessLayer
         {
             receipt = "";
 
-            Order? order = repository.FindById(orderId);
+            Order? order;
+
+            try
+            {
+                order = repository.FindById(orderId);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
 
             if (order == null)
             {
