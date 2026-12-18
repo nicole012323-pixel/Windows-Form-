@@ -23,6 +23,40 @@ namespace WindowformsAct.DataLayer
             return customers;
         }
 
+        public int CountOrders(string name)
+        {
+            const string sql =
+                "SELECT COUNT(*) FROM Orders o INNER JOIN Customers c ON c.CustomerId = o.CustomerId WHERE c.Name = @name";
+
+            using (SqlConnection connection = Database.OpenConnection())
+            using (SqlCommand command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.AddWithValue("@name", name);
+                return Convert.ToInt32(command.ExecuteScalar());
+            }
+        }
+
+        public void Rename(string oldName, string newName)
+        {
+            using (SqlConnection connection = Database.OpenConnection())
+            using (SqlCommand command = new SqlCommand("UPDATE Customers SET Name = @newName WHERE Name = @oldName", connection))
+            {
+                command.Parameters.AddWithValue("@newName", newName);
+                command.Parameters.AddWithValue("@oldName", oldName);
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public void Delete(string name)
+        {
+            using (SqlConnection connection = Database.OpenConnection())
+            using (SqlCommand command = new SqlCommand("DELETE FROM Customers WHERE Name = @name", connection))
+            {
+                command.Parameters.AddWithValue("@name", name);
+                command.ExecuteNonQuery();
+            }
+        }
+
         public void Add(Customer customer)
         {
             using (SqlConnection connection = Database.OpenConnection())

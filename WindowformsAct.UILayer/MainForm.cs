@@ -212,6 +212,232 @@ namespace WindowformsAct.UILayer
             MessageBox.Show("Order status updated!");
         }
 
+        // EDIT AND DELETE (Customer tab only)
+
+        private void editcustomerbtn_Click(object sender, EventArgs e)
+        {
+            if (listBox3.SelectedItem == null)
+            {
+                MessageBox.Show("Select a customer to edit.");
+                return;
+            }
+
+            string oldName = listBox3.SelectedItem.ToString() ?? "";
+            string newName = oldName;
+
+            Label label = new Label { Text = "Customer name", AutoSize = true };
+            TextBox nameBox = new TextBox { Text = oldName, Width = 320 };
+
+            bool saved = ShowEditDialog("Edit customer", new Control[] { label, nameBox }, () => newName = nameBox.Text.Trim());
+
+            if (!saved) return;
+
+            string error = customerService.RenameCustomer(oldName, newName);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Cannot edit customer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            listBox3.Items[listBox3.SelectedIndex] = newName;
+
+            int comboIndex = drplist_cstmrbox.Items.IndexOf(oldName);
+            if (comboIndex != -1) drplist_cstmrbox.Items[comboIndex] = newName;
+
+            MessageBox.Show("Customer updated!");
+        }
+
+        private void deletecustomerbtn_Click(object sender, EventArgs e)
+        {
+            if (listBox3.SelectedItem == null)
+            {
+                MessageBox.Show("Select a customer to delete.");
+                return;
+            }
+
+            string name = listBox3.SelectedItem.ToString() ?? "";
+
+            DialogResult answer = MessageBox.Show($"Delete customer \"{name}\"?", "Confirm delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            string error = customerService.DeleteCustomer(name);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Cannot delete customer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            listBox3.Items.Remove(name);
+            drplist_cstmrbox.Items.Remove(name);
+
+            MessageBox.Show("Customer deleted.");
+        }
+
+        private void editorderbtn_Click(object sender, EventArgs e)
+        {
+            if (crte_order_listView.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Select an order to edit.");
+                return;
+            }
+
+            ListViewItem selected = crte_order_listView.SelectedItems[0];
+            int orderId = int.Parse(selected.SubItems[0].Text);
+
+            // Once the order is Printing, Done or paid it is locked
+            string locked = orderService.GetChangeError(orderId);
+
+            if (locked != "")
+            {
+                MessageBox.Show(locked, "Order locked", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            Label sizeLabel = new Label { Text = "Paper size", AutoSize = true };
+            ComboBox sizeBox = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 220 };
+            sizeBox.Items.AddRange(orderService.GetPaperSizes());
+            sizeBox.SelectedItem = selected.SubItems[2].Text;
+
+            Label copiesLabel = new Label { Text = "Copies", AutoSize = true };
+            NumericUpDown copiesBox = new NumericUpDown { Minimum = 1, Maximum = OrderService.MaxCopies, Width = 220 };
+            copiesBox.Value = int.Parse(selected.SubItems[3].Text);
+
+            string size = "";
+            int copies = 0;
+
+            bool saved = ShowEditDialog($"Edit order #{orderId}", new Control[] { sizeLabel, sizeBox, copiesLabel, copiesBox }, () =>
+            {
+                size = sizeBox.SelectedItem?.ToString() ?? "";
+                copies = (int)copiesBox.Value;
+            });
+
+            if (!saved) return;
+
+            string error = orderService.EditOrder(orderId, size, copies, out Order? updated);
+
+            if (error != "" || updated == null)
+            {
+                MessageBox.Show(error, "Cannot edit order", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Update the order in both tables
+            foreach (ListView table in new ListView[] { crte_order_listView, listView1 })
+            {
+                foreach (ListViewItem row in table.Items)
+                {
+                    if (row.SubItems[0].Text == orderId.ToString())
+                    {
+                        row.SubItems[2].Text = updated.PaperSize;
+                        row.SubItems[3].Text = updated.Copies.ToString();
+                        row.SubItems[4].Text = "₱" + updated.TotalPrice;
+                    }
+                }
+            }
+
+            MessageBox.Show($"Order #{orderId} updated! New total: ₱{updated.TotalPrice}");
+        }
+
+        private void deleteorderbtn_Click(object sender, EventArgs e)
+        {
+            if (crte_order_listView.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Select an order to delete.");
+                return;
+            }
+
+            int orderId = int.Parse(crte_order_listView.SelectedItems[0].SubItems[0].Text);
+
+            string locked = orderService.GetChangeError(orderId);
+
+            if (locked != "")
+            {
+                MessageBox.Show(locked, "Order locked", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show($"Delete order #{orderId}?", "Confirm delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            string error = orderService.DeleteOrder(orderId);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Cannot delete order", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            foreach (ListView table in new ListView[] { crte_order_listView, listView1 })
+            {
+                for (int i = table.Items.Count - 1; i >= 0; i--)
+                {
+                    if (table.Items[i].SubItems[0].Text == orderId.ToString())
+                    {
+                        table.Items.RemoveAt(i);
+                    }
+                }
+            }
+
+            MessageBox.Show($"Order #{orderId} deleted.");
+        }
+
+        // Small pop-up window with the given controls and Save / Cancel buttons.
+        // "readValues" runs when Save is clicked, before the window is closed.
+        private bool ShowEditDialog(string title, Control[] controls, Action readValues)
+        {
+            using (Form dialog = new Form())
+            {
+                dialog.Text = title;
+                dialog.Font = Font;
+                dialog.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialog.StartPosition = FormStartPosition.CenterParent;
+                dialog.MaximizeBox = false;
+                dialog.MinimizeBox = false;
+                dialog.ShowInTaskbar = false;
+                dialog.AutoSize = true;
+                dialog.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+
+                TableLayoutPanel layout = new TableLayoutPanel();
+                layout.AutoSize = true;
+                layout.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                layout.ColumnCount = 1;
+                layout.Padding = new Padding(15);
+
+                foreach (Control control in controls)
+                {
+                    control.Margin = new Padding(0, 0, 0, 10);
+                    layout.Controls.Add(control);
+                }
+
+                Button save = new Button { Text = "Save", DialogResult = DialogResult.OK, AutoSize = true, MinimumSize = new Size(100, 36) };
+                Button cancel = new Button { Text = "Cancel", DialogResult = DialogResult.Cancel, AutoSize = true, MinimumSize = new Size(100, 36) };
+
+                FlowLayoutPanel buttons = new FlowLayoutPanel();
+                buttons.AutoSize = true;
+                buttons.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                buttons.FlowDirection = FlowDirection.RightToLeft;
+                buttons.Dock = DockStyle.Right;
+                buttons.Controls.Add(cancel);
+                buttons.Controls.Add(save);
+                layout.Controls.Add(buttons);
+
+                dialog.Controls.Add(layout);
+                dialog.AcceptButton = save;
+                dialog.CancelButton = cancel;
+
+                if (dialog.ShowDialog(this) != DialogResult.OK) return false;
+
+                readValues();
+                return true;
+            }
+        }
+
         // BILLING AND PAYMENT
 
         // The payment controls live on the Customer tab, so they work on the order selected in that table
@@ -310,11 +536,6 @@ namespace WindowformsAct.UILayer
                     row.BackColor = Color.White;
                 }
             }
-        }
-
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

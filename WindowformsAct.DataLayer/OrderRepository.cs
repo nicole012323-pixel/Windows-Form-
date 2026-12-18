@@ -74,16 +74,19 @@ namespace WindowformsAct.DataLayer
             return null;
         }
 
-        // Saves the status and payment fields of an existing order
+        // Saves the changeable fields (size, copies, price, status, payment) of an existing order
         public void Update(Order order)
         {
             const string sql =
-                "UPDATE Orders SET Status = @status, StatusUpdated = @statusUpdated, IsPaid = @isPaid, " +
+                "UPDATE Orders SET PaperSize = @size, Copies = @copies, TotalPrice = @total, Status = @status, StatusUpdated = @statusUpdated, IsPaid = @isPaid, " +
                 "AmountPaid = @amountPaid, ChangeGiven = @change, PaidAt = @paidAt WHERE OrderId = @id";
 
             using (SqlConnection connection = Database.OpenConnection())
             using (SqlCommand command = new SqlCommand(sql, connection))
             {
+                command.Parameters.AddWithValue("@size", order.PaperSize);
+                command.Parameters.AddWithValue("@copies", order.Copies);
+                command.Parameters.AddWithValue("@total", order.TotalPrice);
                 command.Parameters.AddWithValue("@status", order.Status);
                 command.Parameters.AddWithValue("@statusUpdated", order.StatusUpdated);
                 command.Parameters.AddWithValue("@isPaid", order.IsPaid);
@@ -92,6 +95,16 @@ namespace WindowformsAct.DataLayer
                 command.Parameters.AddWithValue("@paidAt", (object?)order.PaidAt ?? DBNull.Value);
                 command.Parameters.AddWithValue("@id", order.Id);
 
+                command.ExecuteNonQuery();
+            }
+        }
+
+        public void Delete(int id)
+        {
+            using (SqlConnection connection = Database.OpenConnection())
+            using (SqlCommand command = new SqlCommand("DELETE FROM Orders WHERE OrderId = @id", connection))
+            {
+                command.Parameters.AddWithValue("@id", id);
                 command.ExecuteNonQuery();
             }
         }

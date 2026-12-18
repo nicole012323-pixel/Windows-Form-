@@ -99,6 +99,123 @@ namespace WindowformsAct.BusinessLayer
             return "";
         }
 
+        // EDIT AND DELETE (only while the order is still Pending and unpaid)
+
+        // Returns "" when the order can still be changed, otherwise the reason it is locked
+        public string GetChangeError(int orderId)
+        {
+            try
+            {
+                Order? order = repository.FindById(orderId);
+
+                if (order == null)
+                {
+                    return $"Order #{orderId} was not found.";
+                }
+
+                return GetLockReason(order);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+        }
+
+        private string GetLockReason(Order order)
+        {
+            if (order.IsPaid)
+            {
+                return $"Order #{order.Id} has already been paid and can no longer be changed.";
+            }
+
+            if (order.Status != "Pending")
+            {
+                return $"Order #{order.Id} is already {order.Status} and can no longer be changed.";
+            }
+
+            return "";
+        }
+
+        // Returns an error message, or "" when the order was changed (the new values are returned in "updated")
+        public string EditOrder(int orderId, string size, int copies, out Order? updated)
+        {
+            updated = null;
+
+            if (string.IsNullOrWhiteSpace(size))
+            {
+                return "Please select a paper size.";
+            }
+
+            if (Array.IndexOf(GetPaperSizes(), size) == -1)
+            {
+                return "Invalid paper size.";
+            }
+
+            if (copies < 1 || copies > MaxCopies)
+            {
+                return $"Number of copies must be from 1 to {MaxCopies}.";
+            }
+
+            try
+            {
+                Order? order = repository.FindById(orderId);
+
+                if (order == null)
+                {
+                    return $"Order #{orderId} was not found.";
+                }
+
+                string lockReason = GetLockReason(order);
+
+                if (lockReason != "")
+                {
+                    return lockReason;
+                }
+
+                order.PaperSize = size;
+                order.Copies = copies;
+                order.TotalPrice = GetPricePerCopy(size) * copies;
+                repository.Update(order);
+
+                updated = order;
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+
+            return "";
+        }
+
+        // Returns an error message, or "" when the order was deleted
+        public string DeleteOrder(int orderId)
+        {
+            try
+            {
+                Order? order = repository.FindById(orderId);
+
+                if (order == null)
+                {
+                    return $"Order #{orderId} was not found.";
+                }
+
+                string lockReason = GetLockReason(order);
+
+                if (lockReason != "")
+                {
+                    return lockReason;
+                }
+
+                repository.Delete(orderId);
+            }
+            catch (Exception ex)
+            {
+                return "Database error: " + ex.Message;
+            }
+
+            return "";
+        }
+
         // STATUS WORKFLOW: Pending -> Printing -> Done (one step at a time, no going back)
 
         // Returns an error message, or "" when the status was updated
