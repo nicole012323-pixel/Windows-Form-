@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Drawing.Drawing2D;
 
 namespace WindowformsAct.UILayer
@@ -22,11 +23,24 @@ namespace WindowformsAct.UILayer
     {
         private bool highlighted;
 
+        [DefaultValue(10)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int Radius { get; set; } = 10;
+
+        [DefaultValue(typeof(Color), "White")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color FillColor { get; set; } = Color.White;
+
+        [DefaultValue(typeof(Color), "Gainsboro")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color BorderColor { get; set; } = Color.Gainsboro;
+
+        [DefaultValue(typeof(Color), "HotPink")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color FocusBorderColor { get; set; } = Color.HotPink;
 
+        [DefaultValue(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public bool Highlighted
         {
             get { return highlighted; }
@@ -74,6 +88,8 @@ namespace WindowformsAct.UILayer
     // A small line icon drawn with GDI+ (no image files needed)
     internal class IconBox : Control
     {
+        [DefaultValue(IconKind.User)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public IconKind Kind
         {
             get { return kind; }
@@ -86,6 +102,8 @@ namespace WindowformsAct.UILayer
 
         private IconKind kind = IconKind.User;
 
+        [DefaultValue(typeof(Color), "122, 96, 104")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color IconColor { get; set; } = Color.FromArgb(122, 96, 104);
 
         public IconBox()
@@ -156,9 +174,20 @@ namespace WindowformsAct.UILayer
         private bool hover;
         private bool pressed;
 
+        [DefaultValue(10)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public int Radius { get; set; } = 10;
+
+        [DefaultValue(typeof(Color), "250, 64, 99")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color NormalColor { get; set; } = Color.FromArgb(250, 64, 99);
+
+        [DefaultValue(typeof(Color), "232, 48, 84")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color HoverColor { get; set; } = Color.FromArgb(232, 48, 84);
+
+        [DefaultValue(typeof(Color), "210, 36, 70")]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
         public Color PressedColor { get; set; } = Color.FromArgb(210, 36, 70);
 
         public RoundedButton()
