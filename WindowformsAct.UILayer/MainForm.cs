@@ -162,6 +162,7 @@ namespace WindowformsAct.UILayer
             customerRow.SubItems.Add(order.Copies.ToString());
             customerRow.SubItems.Add("₱" + order.TotalPrice);
             customerRow.SubItems.Add(order.StatusUpdated ? order.Status : "");
+            customerRow.SubItems.Add(orderService.GetPaymentLabel(order));
             crte_order_listView.Items.Add(customerRow);
         }
 
@@ -213,9 +214,10 @@ namespace WindowformsAct.UILayer
 
         // BILLING AND PAYMENT
 
+        // The payment controls live on the Customer tab, so they work on the order selected in that table
         private void recordpaymentbtn_Click(object sender, EventArgs e)
         {
-            if (listView1.SelectedItems.Count == 0)
+            if (crte_order_listView.SelectedItems.Count == 0)
             {
                 MessageBox.Show("Select an order to pay.");
                 return;
@@ -228,7 +230,7 @@ namespace WindowformsAct.UILayer
                 return;
             }
 
-            ListViewItem selected = listView1.SelectedItems[0];
+            ListViewItem selected = crte_order_listView.SelectedItems[0];
             int orderId = int.Parse(selected.SubItems[0].Text);
 
             string error = orderService.RecordPayment(orderId, amount, out int change);
@@ -240,7 +242,17 @@ namespace WindowformsAct.UILayer
                 return;
             }
 
+            // Show "Paid" in both tables
             selected.SubItems[6].Text = "Paid";
+
+            foreach (ListViewItem row in listView1.Items)
+            {
+                if (row.SubItems[0].Text == selected.SubItems[0].Text)
+                {
+                    row.SubItems[6].Text = "Paid";
+                }
+            }
+
             txtAmountPaid.Clear();
 
             MessageBox.Show($"Payment recorded! Change: ₱{change}");
@@ -249,13 +261,13 @@ namespace WindowformsAct.UILayer
 
         private void receiptbtn_Click(object sender, EventArgs e)
         {
-            if (listView1.SelectedItems.Count == 0)
+            if (crte_order_listView.SelectedItems.Count == 0)
             {
                 MessageBox.Show("Select an order to show its receipt.");
                 return;
             }
 
-            int orderId = int.Parse(listView1.SelectedItems[0].SubItems[0].Text);
+            int orderId = int.Parse(crte_order_listView.SelectedItems[0].SubItems[0].Text);
             ShowReceipt(orderId);
         }
 
@@ -298,6 +310,11 @@ namespace WindowformsAct.UILayer
                     row.BackColor = Color.White;
                 }
             }
+        }
+
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
