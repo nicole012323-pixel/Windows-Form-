@@ -18,6 +18,18 @@ namespace WindowformsAct.BusinessLayer
             return names;
         }
 
+        public bool Exists(string name)
+        {
+            name = name.Trim().ToLower();
+
+            foreach (Customer customer in repository.GetAll())
+            {
+                if (customer.Name.ToLower() == name) return true;
+            }
+
+            return false;
+        }
+
         // Returns an error message, or "" when the customer was added
         public string AddCustomer(string name)
         {

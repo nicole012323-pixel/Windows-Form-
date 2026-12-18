@@ -5,11 +5,15 @@ namespace WindowformsAct.UILayer
 {
     public partial class MainForm : Form
     {
-        private readonly CustomerService customerService = new CustomerService();
-        private readonly OrderService orderService = new OrderService();
+        private readonly CustomerService customerService;
+        private readonly OrderService orderService;
 
         public MainForm()
         {
+            // One shared CustomerService so orders are checked against the customers added in the UI
+            customerService = new CustomerService();
+            orderService = new OrderService(customerService);
+
             InitializeComponent();
         }
 
@@ -22,7 +26,7 @@ namespace WindowformsAct.UILayer
             drplist_statusbox.SelectedIndex = 0;
 
             numericUpDown_copies.Minimum = 1;
-            numericUpDown_copies.Maximum = 50;
+            numericUpDown_copies.Maximum = OrderService.MaxCopies;
             numericUpDown_copies.Value = 1;
 
             SetupAutoColumns(listView1);
@@ -86,26 +90,21 @@ namespace WindowformsAct.UILayer
 
         private void createorder_btn_Click(object sender, EventArgs e)
         {
-            if (drplist_cstmrbox.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please select a customer.");
-                return;
-            }
-
-            if (drplist_papersizebox.SelectedIndex == -1)
-            {
-                MessageBox.Show("Please select a paper size.");
-                return;
-            }
-
-            string customer = drplist_cstmrbox.SelectedItem.ToString();
-            string size = drplist_papersizebox.SelectedItem.ToString();
+            string customer = drplist_cstmrbox.SelectedItem?.ToString() ?? "";
+            string size = drplist_papersizebox.SelectedItem?.ToString() ?? "";
             int copies = (int)numericUpDown_copies.Value;
 
-            Order order = orderService.CreateOrder(customer, size, copies);
+            string error = orderService.CreateOrder(customer, size, copies, out Order? order);
+
+            if (error != "" || order == null)
+            {
+                MessageBox.Show(error, "Cannot create order", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             AddOrderRows(order);
 
-            MessageBox.Show("Order created successfully!");
+            MessageBox.Show($"Order #{order.Id} created! Total: ₱{order.TotalPrice}");
 
             drplist_cstmrbox.SelectedIndex = -1;
             drplist_papersizebox.SelectedIndex = 2;
@@ -121,6 +120,7 @@ namespace WindowformsAct.UILayer
             ownerRow.SubItems.Add(order.Copies.ToString());
             ownerRow.SubItems.Add("₱" + order.TotalPrice);
             ownerRow.SubItems.Add(order.Status);
+            ownerRow.SubItems.Add(orderService.GetPaymentLabel(order));
             listView1.Items.Add(ownerRow);
 
             ListViewItem customerRow = new ListViewItem(order.Id.ToString());
@@ -155,9 +155,15 @@ namespace WindowformsAct.UILayer
 
             ListViewItem selected = listView1.SelectedItems[0];
             int orderId = int.Parse(selected.SubItems[0].Text);
-            string status = drplist_statusbox.SelectedItem.ToString();
+            string status = drplist_statusbox.SelectedItem?.ToString() ?? "";
 
-            orderService.UpdateStatus(orderId, status);
+            string error = orderService.UpdateStatus(orderId, status);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Cannot update status", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             selected.SubItems[5].Text = status;
 
@@ -170,6 +176,67 @@ namespace WindowformsAct.UILayer
             }
 
             MessageBox.Show("Order status updated!");
+        }
+
+        // BILLING AND PAYMENT
+
+        private void recordpaymentbtn_Click(object sender, EventArgs e)
+        {
+            if (listView1.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Select an order to pay.");
+                return;
+            }
+
+            if (!int.TryParse(txtAmountPaid.Text.Trim(), out int amount))
+            {
+                MessageBox.Show("Please enter the amount paid as a whole number.");
+                txtAmountPaid.Focus();
+                return;
+            }
+
+            ListViewItem selected = listView1.SelectedItems[0];
+            int orderId = int.Parse(selected.SubItems[0].Text);
+
+            string error = orderService.RecordPayment(orderId, amount, out int change);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "Cannot record payment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtAmountPaid.Focus();
+                return;
+            }
+
+            selected.SubItems[6].Text = "Paid";
+            txtAmountPaid.Clear();
+
+            MessageBox.Show($"Payment recorded! Change: ₱{change}");
+            ShowReceipt(orderId);
+        }
+
+        private void receiptbtn_Click(object sender, EventArgs e)
+        {
+            if (listView1.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("Select an order to show its receipt.");
+                return;
+            }
+
+            int orderId = int.Parse(listView1.SelectedItems[0].SubItems[0].Text);
+            ShowReceipt(orderId);
+        }
+
+        private void ShowReceipt(int orderId)
+        {
+            string error = orderService.GetReceipt(orderId, out string receipt);
+
+            if (error != "")
+            {
+                MessageBox.Show(error, "No receipt", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            MessageBox.Show(receipt, "Receipt - Order #" + orderId);
         }
 
         private void order_id_txtbx2_TextChanged(object sender, EventArgs e)

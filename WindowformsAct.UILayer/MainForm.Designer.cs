@@ -70,6 +70,11 @@ namespace WindowformsAct.UILayer
             columnHeader10 = new ColumnHeader();
             columnHeader11 = new ColumnHeader();
             columnHeader12 = new ColumnHeader();
+            columnHeader13 = new ColumnHeader();
+            lblAmountPaid = new Label();
+            txtAmountPaid = new TextBox();
+            recordpaymentbtn = new Button();
+            receiptbtn = new Button();
             tabcontrol.SuspendLayout();
             tabPage1.SuspendLayout();
             menu_groupbx.SuspendLayout();
@@ -355,6 +360,10 @@ namespace WindowformsAct.UILayer
             Orders_grpbx.Controls.Add(drplist_statusbox);
             Orders_grpbx.Controls.Add(updatebtn);
             Orders_grpbx.Controls.Add(listView1);
+            Orders_grpbx.Controls.Add(lblAmountPaid);
+            Orders_grpbx.Controls.Add(txtAmountPaid);
+            Orders_grpbx.Controls.Add(recordpaymentbtn);
+            Orders_grpbx.Controls.Add(receiptbtn);
             Orders_grpbx.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Orders_grpbx.Location = new Point(25, 44);
             Orders_grpbx.Name = "Orders_grpbx";
@@ -403,7 +412,7 @@ namespace WindowformsAct.UILayer
             // 
             label11.AutoSize = true;
             label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label11.Location = new Point(25, 427);
+            label11.Location = new Point(25, 377);
             label11.Name = "label11";
             label11.Size = new Size(180, 25);
             label11.TabIndex = 20;
@@ -414,7 +423,7 @@ namespace WindowformsAct.UILayer
             drplist_statusbox.DropDownStyle = ComboBoxStyle.DropDownList;
             drplist_statusbox.FormattingEnabled = true;
             drplist_statusbox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            drplist_statusbox.Location = new Point(217, 424);
+            drplist_statusbox.Location = new Point(217, 374);
             drplist_statusbox.Name = "drplist_statusbox";
             drplist_statusbox.Size = new Size(260, 33);
             drplist_statusbox.TabIndex = 21;
@@ -423,7 +432,7 @@ namespace WindowformsAct.UILayer
             // 
             updatebtn.BackColor = Color.Gray;
             updatebtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            updatebtn.Location = new Point(503, 420);
+            updatebtn.Location = new Point(503, 370);
             updatebtn.Name = "updatebtn";
             updatebtn.Size = new Size(163, 39);
             updatebtn.TabIndex = 22;
@@ -435,13 +444,13 @@ namespace WindowformsAct.UILayer
             // 
             listView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             listView1.BackColor = Color.White;
-            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader9, columnHeader10, columnHeader11, columnHeader12 });
+            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader9, columnHeader10, columnHeader11, columnHeader12, columnHeader13 });
             listView1.FullRowSelect = true;
             listView1.GridLines = true;
             listView1.Location = new Point(25, 105);
             listView1.MultiSelect = false;
             listView1.Name = "listView1";
-            listView1.Size = new Size(1232, 290);
+            listView1.Size = new Size(1232, 245);
             listView1.TabIndex = 19;
             listView1.UseCompatibleStateImageBehavior = false;
             listView1.View = View.Details;
@@ -481,6 +490,54 @@ namespace WindowformsAct.UILayer
             columnHeader12.TextAlign = HorizontalAlignment.Center;
             columnHeader12.Width = 150;
             // 
+            // columnHeader13
+            // 
+            columnHeader13.Text = "Payment";
+            columnHeader13.TextAlign = HorizontalAlignment.Center;
+            columnHeader13.Width = 120;
+            // 
+            // lblAmountPaid
+            // 
+            lblAmountPaid.AutoSize = true;
+            lblAmountPaid.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            lblAmountPaid.Location = new Point(25, 430);
+            lblAmountPaid.Name = "lblAmountPaid";
+            lblAmountPaid.Size = new Size(150, 25);
+            lblAmountPaid.TabIndex = 24;
+            lblAmountPaid.Text = "Amount paid (₱):";
+            // 
+            // txtAmountPaid
+            // 
+            txtAmountPaid.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            txtAmountPaid.Location = new Point(217, 427);
+            txtAmountPaid.Name = "txtAmountPaid";
+            txtAmountPaid.Size = new Size(260, 31);
+            txtAmountPaid.TabIndex = 25;
+            // 
+            // recordpaymentbtn
+            // 
+            recordpaymentbtn.BackColor = Color.Gray;
+            recordpaymentbtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            recordpaymentbtn.Location = new Point(503, 423);
+            recordpaymentbtn.Name = "recordpaymentbtn";
+            recordpaymentbtn.Size = new Size(163, 39);
+            recordpaymentbtn.TabIndex = 26;
+            recordpaymentbtn.Text = "Record payment";
+            recordpaymentbtn.UseVisualStyleBackColor = false;
+            recordpaymentbtn.Click += recordpaymentbtn_Click;
+            // 
+            // receiptbtn
+            // 
+            receiptbtn.BackColor = Color.Gray;
+            receiptbtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            receiptbtn.Location = new Point(690, 423);
+            receiptbtn.Name = "receiptbtn";
+            receiptbtn.Size = new Size(163, 39);
+            receiptbtn.TabIndex = 27;
+            receiptbtn.Text = "Show receipt";
+            receiptbtn.UseVisualStyleBackColor = false;
+            receiptbtn.Click += receiptbtn_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
@@ -519,6 +576,11 @@ namespace WindowformsAct.UILayer
         private ColumnHeader columnHeader10;
         private ColumnHeader columnHeader11;
         private ColumnHeader columnHeader12;
+        private ColumnHeader columnHeader13;
+        private Label lblAmountPaid;
+        private TextBox txtAmountPaid;
+        private Button recordpaymentbtn;
+        private Button receiptbtn;
         private Label filter_name;
         private TextBox filter_name_txtbx;
         private Label label11;

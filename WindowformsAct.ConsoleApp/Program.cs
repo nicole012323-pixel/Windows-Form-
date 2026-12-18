@@ -8,7 +8,7 @@ namespace WindowformsAct.ConsoleApp
     {
         private static readonly LoginService loginService = new LoginService();
         private static readonly CustomerService customerService = new CustomerService();
-        private static readonly OrderService orderService = new OrderService();
+        private static readonly OrderService orderService = new OrderService(customerService);
 
         static void Main()
         {
@@ -28,9 +28,11 @@ namespace WindowformsAct.ConsoleApp
                 Console.WriteLine("[3] Create order");
                 Console.WriteLine("[4] View orders");
                 Console.WriteLine("[5] Update order status");
+                Console.WriteLine("[6] Record payment");
+                Console.WriteLine("[7] Show receipt");
                 Console.WriteLine("[0] Exit");
 
-                int choice = ReadInt("Choose: ", 0, 5);
+                int choice = ReadInt("Choose: ", 0, 7);
                 Console.WriteLine();
 
                 switch (choice)
@@ -40,6 +42,8 @@ namespace WindowformsAct.ConsoleApp
                     case 3: CreateOrder(); break;
                     case 4: ViewOrders(); break;
                     case 5: UpdateStatus(); break;
+                    case 6: RecordPayment(); break;
+                    case 7: ShowReceipt(); break;
                     case 0: running = false; break;
                 }
             }
@@ -132,11 +136,18 @@ namespace WindowformsAct.ConsoleApp
             int sizeNumber = ReadInt("Paper size number: ", 1, sizes.Length);
             string size = sizes[sizeNumber - 1];
 
-            int copies = ReadInt("Copies (1-50): ", 1, 50);
+            int copies = ReadInt($"Copies (1-{OrderService.MaxCopies}): ", 1, OrderService.MaxCopies);
 
-            Order order = orderService.CreateOrder(customer, size, copies);
+            string error = orderService.CreateOrder(customer, size, copies, out Order? order);
 
             Console.WriteLine();
+
+            if (error != "" || order == null)
+            {
+                Console.WriteLine(error);
+                return;
+            }
+
             Console.WriteLine($"Order #{order.Id} created! Total: ₱{order.TotalPrice}");
         }
 
@@ -150,12 +161,12 @@ namespace WindowformsAct.ConsoleApp
                 return;
             }
 
-            Console.WriteLine($"{"ID",-5}{"Customer",-20}{"Size",-12}{"Copies",-8}{"Price",-8}{"Status",-10}");
-            Console.WriteLine(new string('-', 63));
+            Console.WriteLine($"{"ID",-5}{"Customer",-20}{"Size",-12}{"Copies",-8}{"Price",-8}{"Status",-10}{"Payment",-8}");
+            Console.WriteLine(new string('-', 71));
 
             foreach (Order order in orders)
             {
-                Console.WriteLine($"{order.Id,-5}{order.CustomerName,-20}{order.PaperSize,-12}{order.Copies,-8}{"₱" + order.TotalPrice,-8}{order.Status,-10}");
+                Console.WriteLine($"{order.Id,-5}{order.CustomerName,-20}{order.PaperSize,-12}{order.Copies,-8}{"₱" + order.TotalPrice,-8}{order.Status,-10}{orderService.GetPaymentLabel(order),-8}");
             }
         }
 
@@ -182,8 +193,76 @@ namespace WindowformsAct.ConsoleApp
 
             int statusNumber = ReadInt("Status number: ", 1, statuses.Length);
 
-            orderService.UpdateStatus(orderId, statuses[statusNumber - 1]);
+            string error = orderService.UpdateStatus(orderId, statuses[statusNumber - 1]);
+
+            if (error != "")
+            {
+                Console.WriteLine(error);
+                return;
+            }
+
             Console.WriteLine("Order status updated!");
+        }
+
+        // BILLING
+
+        private static void RecordPayment()
+        {
+            List<Order> orders = orderService.GetAll();
+
+            if (orders.Count == 0)
+            {
+                Console.WriteLine("No orders to pay.");
+                return;
+            }
+
+            ViewOrders();
+            Console.WriteLine();
+            int orderId = ReadInt("Order ID to pay: ", 1, orders.Count);
+
+            Console.Write("Amount paid (₱): ");
+
+            if (!int.TryParse(Console.ReadLine(), out int amount))
+            {
+                Console.WriteLine("Please enter the amount as a whole number.");
+                return;
+            }
+
+            string error = orderService.RecordPayment(orderId, amount, out int change);
+
+            if (error != "")
+            {
+                Console.WriteLine(error);
+                return;
+            }
+
+            Console.WriteLine($"Payment recorded! Change: ₱{change}");
+            ShowReceiptFor(orderId);
+        }
+
+        private static void ShowReceipt()
+        {
+            List<Order> orders = orderService.GetAll();
+
+            if (orders.Count == 0)
+            {
+                Console.WriteLine("No orders yet.");
+                return;
+            }
+
+            ViewOrders();
+            Console.WriteLine();
+            int orderId = ReadInt("Order ID for receipt: ", 1, orders.Count);
+
+            ShowReceiptFor(orderId);
+        }
+
+        private static void ShowReceiptFor(int orderId)
+        {
+            string error = orderService.GetReceipt(orderId, out string receipt);
+
+            Console.WriteLine();
+            Console.WriteLine(error != "" ? error : receipt);
         }
 
         // Keeps asking until the user types a whole number between min and max
