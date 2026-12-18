@@ -122,5 +122,10 @@ namespace WindowformsAct.UILayer
         {
 
         }
+
+        private void userbox_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

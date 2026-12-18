@@ -42,9 +42,10 @@ namespace WindowformsAct.UILayer
             // 
             logoBox.BackColor = Color.Transparent;
             logoBox.Image = (Image)resources.GetObject("logoBox.Image");
-            logoBox.Location = new Point(110, 26);
+            logoBox.Location = new Point(165, 39);
+            logoBox.Margin = new Padding(4, 4, 4, 4);
             logoBox.Name = "logoBox";
-            logoBox.Size = new Size(84, 68);
+            logoBox.Size = new Size(126, 102);
             logoBox.SizeMode = PictureBoxSizeMode.Zoom;
             logoBox.TabIndex = 8;
             logoBox.TabStop = false;
@@ -56,9 +57,10 @@ namespace WindowformsAct.UILayer
             titleLabel.BackColor = Color.Transparent;
             titleLabel.Font = new Font("Segoe UI", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             titleLabel.ForeColor = Color.FromArgb(40, 22, 42);
-            titleLabel.Location = new Point(210, 26);
+            titleLabel.Location = new Point(315, 39);
+            titleLabel.Margin = new Padding(4, 0, 4, 0);
             titleLabel.Name = "titleLabel";
-            titleLabel.Size = new Size(197, 41);
+            titleLabel.Size = new Size(287, 60);
             titleLabel.TabIndex = 9;
             titleLabel.Text = "PRINT SHOP";
             // 
@@ -68,9 +70,10 @@ namespace WindowformsAct.UILayer
             subtitleLabel.BackColor = Color.Transparent;
             subtitleLabel.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             subtitleLabel.ForeColor = Color.FromArgb(96, 76, 82);
-            subtitleLabel.Location = new Point(210, 62);
+            subtitleLabel.Location = new Point(315, 93);
+            subtitleLabel.Margin = new Padding(4, 0, 4, 0);
             subtitleLabel.Name = "subtitleLabel";
-            subtitleLabel.Size = new Size(148, 20);
+            subtitleLabel.Size = new Size(217, 30);
             subtitleLabel.TabIndex = 10;
             subtitleLabel.Text = "Management System";
             // 
@@ -79,9 +82,10 @@ namespace WindowformsAct.UILayer
             welcomeLabel.BackColor = Color.Transparent;
             welcomeLabel.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
             welcomeLabel.ForeColor = Color.FromArgb(40, 22, 42);
-            welcomeLabel.Location = new Point(0, 120);
+            welcomeLabel.Location = new Point(0, 180);
+            welcomeLabel.Margin = new Padding(4, 0, 4, 0);
             welcomeLabel.Name = "welcomeLabel";
-            welcomeLabel.Size = new Size(480, 44);
+            welcomeLabel.Size = new Size(720, 66);
             welcomeLabel.TabIndex = 11;
             welcomeLabel.Text = "Welcome Back";
             welcomeLabel.TextAlign = ContentAlignment.MiddleCenter;
@@ -91,9 +95,10 @@ namespace WindowformsAct.UILayer
             signinLabel.BackColor = Color.Transparent;
             signinLabel.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             signinLabel.ForeColor = Color.FromArgb(96, 76, 82);
-            signinLabel.Location = new Point(0, 164);
+            signinLabel.Location = new Point(0, 246);
+            signinLabel.Margin = new Padding(4, 0, 4, 0);
             signinLabel.Name = "signinLabel";
-            signinLabel.Size = new Size(480, 26);
+            signinLabel.Size = new Size(720, 39);
             signinLabel.TabIndex = 12;
             signinLabel.Text = "Sign in to your account";
             signinLabel.TextAlign = ContentAlignment.MiddleCenter;
@@ -104,9 +109,10 @@ namespace WindowformsAct.UILayer
             usernameLabel.BackColor = Color.Transparent;
             usernameLabel.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             usernameLabel.ForeColor = Color.FromArgb(30, 18, 32);
-            usernameLabel.Location = new Point(36, 208);
+            usernameLabel.Location = new Point(54, 312);
+            usernameLabel.Margin = new Padding(4, 0, 4, 0);
             usernameLabel.Name = "usernameLabel";
-            usernameLabel.Size = new Size(80, 20);
+            usernameLabel.Size = new Size(117, 30);
             usernameLabel.TabIndex = 13;
             usernameLabel.Text = "Username";
             // 
@@ -118,21 +124,19 @@ namespace WindowformsAct.UILayer
             userPanel.Controls.Add(userbox);
             userPanel.FillColor = Color.FromArgb(255, 242, 242);
             userPanel.FocusBorderColor = Color.FromArgb(250, 64, 99);
-            userPanel.Highlighted = false;
-            userPanel.Location = new Point(36, 234);
+            userPanel.Location = new Point(54, 351);
+            userPanel.Margin = new Padding(4, 4, 4, 4);
             userPanel.Name = "userPanel";
-            userPanel.Radius = 10;
-            userPanel.Size = new Size(408, 46);
+            userPanel.Size = new Size(612, 69);
             userPanel.TabIndex = 0;
             // 
             // userIcon
             // 
             userIcon.BackColor = Color.Transparent;
-            userIcon.IconColor = Color.FromArgb(122, 96, 104);
-            userIcon.Kind = IconKind.User;
-            userIcon.Location = new Point(14, 13);
+            userIcon.Location = new Point(21, 20);
+            userIcon.Margin = new Padding(4, 4, 4, 4);
             userIcon.Name = "userIcon";
-            userIcon.Size = new Size(20, 20);
+            userIcon.Size = new Size(30, 30);
             userIcon.TabIndex = 1;
             userIcon.TabStop = false;
             // 
@@ -141,11 +145,14 @@ namespace WindowformsAct.UILayer
             userbox.BackColor = Color.FromArgb(255, 242, 242);
             userbox.BorderStyle = BorderStyle.None;
             userbox.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            userbox.Location = new Point(46, 11);
+            userbox.ForeColor = SystemColors.WindowText;
+            userbox.Location = new Point(69, 16);
+            userbox.Margin = new Padding(4, 4, 4, 4);
             userbox.Name = "userbox";
             userbox.PlaceholderText = "Username";
-            userbox.Size = new Size(346, 22);
+            userbox.Size = new Size(519, 32);
             userbox.TabIndex = 0;
+            userbox.TextChanged += userbox_TextChanged;
             // 
             // passwordLabel
             // 
@@ -153,9 +160,10 @@ namespace WindowformsAct.UILayer
             passwordLabel.BackColor = Color.Transparent;
             passwordLabel.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             passwordLabel.ForeColor = Color.FromArgb(30, 18, 32);
-            passwordLabel.Location = new Point(36, 294);
+            passwordLabel.Location = new Point(54, 441);
+            passwordLabel.Margin = new Padding(4, 0, 4, 0);
             passwordLabel.Name = "passwordLabel";
-            passwordLabel.Size = new Size(76, 20);
+            passwordLabel.Size = new Size(112, 30);
             passwordLabel.TabIndex = 14;
             passwordLabel.Text = "Password";
             // 
@@ -168,21 +176,20 @@ namespace WindowformsAct.UILayer
             passPanel.Controls.Add(eyeIcon);
             passPanel.FillColor = Color.FromArgb(255, 242, 242);
             passPanel.FocusBorderColor = Color.FromArgb(250, 64, 99);
-            passPanel.Highlighted = false;
-            passPanel.Location = new Point(36, 320);
+            passPanel.Location = new Point(54, 480);
+            passPanel.Margin = new Padding(4, 4, 4, 4);
             passPanel.Name = "passPanel";
-            passPanel.Radius = 10;
-            passPanel.Size = new Size(408, 46);
+            passPanel.Size = new Size(612, 69);
             passPanel.TabIndex = 1;
             // 
             // passIcon
             // 
             passIcon.BackColor = Color.Transparent;
-            passIcon.IconColor = Color.FromArgb(122, 96, 104);
             passIcon.Kind = IconKind.Lock;
-            passIcon.Location = new Point(14, 13);
+            passIcon.Location = new Point(21, 20);
+            passIcon.Margin = new Padding(4, 4, 4, 4);
             passIcon.Name = "passIcon";
-            passIcon.Size = new Size(20, 20);
+            passIcon.Size = new Size(30, 30);
             passIcon.TabIndex = 2;
             passIcon.TabStop = false;
             // 
@@ -191,10 +198,11 @@ namespace WindowformsAct.UILayer
             passbox.BackColor = Color.FromArgb(255, 242, 242);
             passbox.BorderStyle = BorderStyle.None;
             passbox.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            passbox.Location = new Point(46, 11);
+            passbox.Location = new Point(69, 16);
+            passbox.Margin = new Padding(4, 4, 4, 4);
             passbox.Name = "passbox";
             passbox.PlaceholderText = "Password";
-            passbox.Size = new Size(306, 22);
+            passbox.Size = new Size(459, 32);
             passbox.TabIndex = 0;
             passbox.UseSystemPasswordChar = true;
             // 
@@ -202,11 +210,11 @@ namespace WindowformsAct.UILayer
             // 
             eyeIcon.BackColor = Color.Transparent;
             eyeIcon.Cursor = Cursors.Hand;
-            eyeIcon.IconColor = Color.FromArgb(122, 96, 104);
             eyeIcon.Kind = IconKind.Eye;
-            eyeIcon.Location = new Point(368, 12);
+            eyeIcon.Location = new Point(552, 18);
+            eyeIcon.Margin = new Padding(4, 4, 4, 4);
             eyeIcon.Name = "eyeIcon";
-            eyeIcon.Size = new Size(22, 22);
+            eyeIcon.Size = new Size(33, 33);
             eyeIcon.TabIndex = 1;
             eyeIcon.TabStop = false;
             eyeIcon.Click += eyeIcon_Click;
@@ -217,13 +225,10 @@ namespace WindowformsAct.UILayer
             loginbtn.FlatStyle = FlatStyle.Flat;
             loginbtn.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             loginbtn.ForeColor = Color.White;
-            loginbtn.HoverColor = Color.FromArgb(232, 48, 84);
-            loginbtn.Location = new Point(36, 390);
+            loginbtn.Location = new Point(54, 585);
+            loginbtn.Margin = new Padding(4, 4, 4, 4);
             loginbtn.Name = "loginbtn";
-            loginbtn.NormalColor = Color.FromArgb(250, 64, 99);
-            loginbtn.PressedColor = Color.FromArgb(210, 36, 70);
-            loginbtn.Radius = 10;
-            loginbtn.Size = new Size(408, 48);
+            loginbtn.Size = new Size(612, 72);
             loginbtn.TabIndex = 2;
             loginbtn.Text = "Login";
             loginbtn.UseVisualStyleBackColor = false;
@@ -232,10 +237,10 @@ namespace WindowformsAct.UILayer
             // LoginForm
             // 
             AcceptButton = loginbtn;
-            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(254, 224, 228);
-            ClientSize = new Size(480, 470);
+            ClientSize = new Size(720, 705);
             Controls.Add(loginbtn);
             Controls.Add(passPanel);
             Controls.Add(passwordLabel);
@@ -247,6 +252,7 @@ namespace WindowformsAct.UILayer
             Controls.Add(titleLabel);
             Controls.Add(logoBox);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(4, 4, 4, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "LoginForm";
